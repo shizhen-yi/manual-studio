@@ -1,0 +1,9 @@
+{
+  "fixtures.json": "b40be2f6d739e49631f4a3f6cf6d3581169abe41ac66abc8363f25d534e283f6",
+  "speaker-en-A.csv": "625338862391ef48d4f7ae835b757594d291d85b1214be31c3f8e18ecafce74d",
+  "speaker-en-B.csv": "a78eba7df1d192d0afe791ac97493ac11b43b952df8260476724d9618046fe90",
+  "speaker-en-C.csv": "31947cd0d7387d438a3f78cdf99d63abb35e790204f5d6888333f5a87bdf354c",
+  "speaker-zh-A.csv": "5aac8ca1c4760bf249e4c595f505469a314263693a712a1102d37713adabfb76",
+  "speaker-zh-B.csv": "cf44c5a2d30f02db764254ac912661c479e3510f96a9e747d4f0039557f31aab",
+  "speaker-zh-C.csv": "ebd72a102a9117dd94d5c2c3d574847126ebd9af41be1f5a721603ef2eeb674c"
+}

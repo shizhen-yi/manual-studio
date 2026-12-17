@@ -1,0 +1,126 @@
+{
+  "schema": "manual-studio/review-1",
+  "scope": "local recommendation for sign-off",
+  "identityVerified": false,
+  "batch": "LOT-09",
+  "version": "PACK-R2",
+  "fields": [
+    {
+      "id": "B5",
+      "label": "装箱清单",
+      "initial": {
+        "value": "标配电源适配器",
+        "version": "PACK-R2",
+        "page": 2
+      },
+      "source": {
+        "cell": "B5",
+        "value": "电源适配器需另购",
+        "version": "PACK-R2",
+        "page": 2,
+        "quote": "Power via USB-C, 5V/2A. A power adapter is sold separately."
+      },
+      "flags": [
+        "wrong_value"
+      ],
+      "resolution": "adopt",
+      "value": "电源适配器需另购",
+      "reviewNote": ""
+    }
+  ],
+  "required": [
+    "B5"
+  ],
+  "simulation": true,
+  "draftOrigin": "sheet",
+  "history": [
+    {
+      "sequence": 1,
+      "code": "BATCH",
+      "reply": {
+        "batch": "LOT-08",
+        "version": "PACK-R2",
+        "id": "B5",
+        "page": "2",
+        "decision": "approve",
+        "reviewer": "Demo",
+        "note": "Simulated late reply"
+      }
+    },
+    {
+      "sequence": 2,
+      "code": "ACCEPTED",
+      "reply": {
+        "batch": "LOT-09",
+        "version": "PACK-R2",
+        "id": "B5",
+        "page": "2",
+        "decision": "approve",
+        "reviewer": "产品复核 · Demo",
+        "note": "第 2 页写明 sold separately，修订稿已改为另购。"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "batch": "LOT-09",
+      "version": "PACK-R2",
+      "id": "B5",
+      "page": "2",
+      "decision": "approve",
+      "reviewer": "产品复核 · Demo",
+      "note": "第 2 页写明 sold separately，修订稿已改为另购。"
+    }
+  ],
+  "ready": true,
+  "issues": [],
+  "processed": 1,
+  "total": 1,
+  "conclusion": "Go",
+  "previousReview": {
+    "schema": "manual-studio/review-1",
+    "scope": "local recommendation for sign-off",
+    "identityVerified": false,
+    "batch": "LOT-08",
+    "version": "PACK-R1",
+    "fields": [
+      {
+        "id": "B5",
+        "label": "装箱清单",
+        "initial": {
+          "value": "标配电源适配器",
+          "version": "PACK-R1",
+          "page": 2
+        },
+        "source": {
+          "cell": "B5",
+          "value": "标配电源适配器",
+          "version": "PACK-R1",
+          "page": 2,
+          "quote": "Power via USB-C, 5V/2A. A power adapter is sold separately."
+        },
+        "flags": [],
+        "resolution": "match",
+        "value": "标配电源适配器",
+        "reviewNote": ""
+      }
+    ],
+    "required": [
+      "B5"
+    ],
+    "simulation": true,
+    "draftOrigin": "sheet",
+    "history": [],
+    "receipts": [],
+    "ready": false,
+    "issues": [
+      {
+        "code": "QUOTE_CONFLICT",
+        "id": "B5"
+      }
+    ],
+    "processed": 0,
+    "total": 1,
+    "conclusion": "No-Go"
+  }
+}

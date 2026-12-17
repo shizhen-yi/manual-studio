@@ -1,0 +1,32 @@
+{
+  "dataset": "P04-P05-SPK-3.0-synthetic-review-v1",
+  "frozen_by": "AI-authored independent synthetic reference, not human validation",
+  "criteria": {
+    "missing_evidence": "value or quote is empty after trim",
+    "wrong_version": "draft_version differs from version",
+    "wrong_page": "draft_page differs from page",
+    "wrong_value": "value is non-empty and trimmed draft differs from trimmed value"
+  },
+  "rows": {
+    "B4": [],
+    "B5": ["wrong_value"],
+    "B6": ["missing_evidence"],
+    "B7": ["wrong_version"],
+    "B8": ["wrong_page"],
+    "C1": ["wrong_version", "wrong_value"],
+    "C2": [],
+    "C3": ["missing_evidence"],
+    "C4": ["wrong_value"],
+    "C5": ["wrong_page"],
+    "C6": [],
+    "C7": ["wrong_version"],
+    "D1": [],
+    "D2": ["missing_evidence"],
+    "D3": ["wrong_page", "wrong_value"],
+    "D4": [],
+    "D5": ["wrong_page", "wrong_version", "wrong_value"],
+    "E1": ["missing_evidence", "wrong_value"],
+    "E2": [],
+    "E3": []
+  }
+}

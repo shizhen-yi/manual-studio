@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+manual-studio.html
+decision.json
+audit.json
+manual.md
+public/

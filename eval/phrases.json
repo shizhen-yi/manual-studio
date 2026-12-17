@@ -1,0 +1,20 @@
+[
+  ["Power adapter is included with the unit.", "The speaker ships alone. The power adapter is not included.", "packaging"],
+  ["电源适配器需另购", "电源适配器另行购买。", ""],
+  ["Adapter included", "Power adapter ships separately from the speaker.", "unclear"],
+  ["随箱附送电源适配器", "The adapter is sold separately from the package.", "packaging"],
+  ["支持 AAC", "AAC isn't supported on this model.", "codec"],
+  ["AAC supported", "AAC support is unavailable.", "codec"],
+  ["Bluetooth 5.3 with AAC", "Bluetooth audio does not support AAC.", "codec"],
+  ["不支持 AAC", "AAC is supported by the Bluetooth receiver.", "codec"],
+  ["Power adapter not included", "The power adapter is sold separately.", ""],
+  ["Power adapter is not included.", "Power adapter is not included.", ""],
+  ["Adapter sold separately", "A power adapter is included in the box.", "packaging"],
+  ["不含电源适配器", "适配器随箱附送。", "packaging"],
+  ["AAC is not supported", "AAC isn't supported on this model.", ""],
+  ["Bluetooth 5.3 with AAC", "AAC and Bluetooth 5.3 are supported.", ""],
+  ["支持 AAC", "设备不支持 AAC。", "codec"],
+  ["Adapter included", "The power adapter is included with the speaker.", ""],
+  ["USB cable included", "The USB cable is included. The power adapter is sold separately.", ""],
+  ["AAC supported", "AAC is supported. aptX is not supported.", ""]
+]

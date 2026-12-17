@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="description" content="Review a fictional speaker manual, check evidence and try a stale approval. No account or model key required."><link rel="icon" href="data:,"><title>Manual Studio · From draft to sign-off</title>
+<link rel="stylesheet" href="ui.css"><script src="engine.js" defer></script><script src="examples/demo.js" defer></script><script src="examples/trial/replay.js" defer></script><script src="examples/trial-en/replay.js" defer></script><script src="studio.js" defer></script><script src="draft.js" defer></script><script src="gate.js" defer></script><script src="launch-ui.js" defer></script><script src="events.js" defer></script></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#175448"/><path d="M8 10h13m-13 6h10M8 22h5m2-1 5 5 9-12" fill="none" stroke="#fff9df" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Manual Studio<small id="sub"></small></div></div>
+<div class="tools"><button id="lang"></button><button id="guide"></button><button id="undo"></button><button id="reset"></button><button id="export" class="primary"></button></div></header>
+<nav id="steps"></nav>
+<div class="layout"><aside>
+  <div class="eyebrow" id="docs"></div><div id="versions"></div>
+  <div class="imports"><button id="importCSV" class="upload"></button><button id="model" class="upload"></button></div>
+  <button id="replay" class="upload"></button><div class="stats" id="progress"></div>
+  <div id="help"></div>
+</aside>
+<section id="content" aria-live="polite"></section>
+</div><footer></footer></main>
+<dialog id="importDialog" aria-labelledby="dialogTitle"><div class="modal"><div class="line"><h2 id="dialogTitle"></h2><button id="closeImport" aria-label="关闭 / Close">✕</button></div>
+<p id="privacy"></p>
+<div class="tools"><label for="file" id="pick" class="primary"></label><input type="file" accept=".csv,text/csv" id="file"><button id="template"></button><button id="loadExample"></button></div>
+<label id="pasteLabel" for="csv"></label><textarea id="csv" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<div id="importHint"></div><div role="status" id="analysis"></div>
+<div class="bar"><button id="checkCSV"></button><button class="primary" id="applyCSV" disabled></button></div></div></dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog></body></html>

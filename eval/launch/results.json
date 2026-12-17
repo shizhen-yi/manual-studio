@@ -1,0 +1,196 @@
+{
+  "dataset": "P05-launch-gate-synthetic-v1",
+  "blockedExpected": 11,
+  "allowedExpected": 7,
+  "exportOnly": {
+    "unsafeAllowed": 11,
+    "validBlocked": 0
+  },
+  "review": {
+    "unsafeAllowed": 0,
+    "validBlocked": 0
+  },
+  "outcomes": [
+    {
+      "id": "v2_clean",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    },
+    {
+      "id": "v1_clean",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    },
+    {
+      "id": "required_deleted",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "REQUIRED_ITEM",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "semantic_contradiction",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "QUOTE_CONFLICT",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "missing_review",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "UNPROCESSED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "object_then_resolve",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    },
+    {
+      "id": "revoke",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "REJECTED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "replay_after_revoke",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "REJECTED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "old_batch",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "UNPROCESSED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "old_version",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "UNPROCESSED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "wrong_page",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "UNPROCESSED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "wrong_claim",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "UNPROCESSED",
+          "id": "B5"
+        }
+      ]
+    },
+    {
+      "id": "speaker-en-A",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    },
+    {
+      "id": "speaker-en-B",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "QUOTE_CONFLICT",
+          "id": "A1"
+        }
+      ]
+    },
+    {
+      "id": "speaker-en-C",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    },
+    {
+      "id": "speaker-zh-A",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    },
+    {
+      "id": "speaker-zh-B",
+      "expected": false,
+      "exportable": true,
+      "ready": false,
+      "issues": [
+        {
+          "code": "QUOTE_CONFLICT",
+          "id": "A1"
+        }
+      ]
+    },
+    {
+      "id": "speaker-zh-C",
+      "expected": true,
+      "exportable": true,
+      "ready": true,
+      "issues": []
+    }
+  ]
+}

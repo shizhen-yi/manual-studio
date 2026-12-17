@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const D=require('../draft.js');
+const rows=[{id:'B2',label:'定位',value:'桌面音箱',version:'SPK-2025.02',page:'1',quote:'Desktop speaker.'},{id:'B5',label:'供电',value:'USB-C 5V/2A',version:'SPK-2025.02',page:'2',quote:'Power via USB-C.'}];
+const s=D.source(rows);assert.equal(s.rows[0].draft,undefined);assert.equal(s.rows[0].value,'桌面音箱');
+const ok=JSON.stringify({format:'manual-draft/answer-1',rows:rows.map(r=>({id:r.id,draft:r.value+'。',draft_version:r.version,draft_page:r.page}))});
+const out=D.apply(rows,ok);assert.equal(out[0].draft,'桌面音箱。');
+for(const bad of [{format:'manual-draft/answer-1',rows:[{id:'B2',draft:'x',draft_version:'SPK-2024',draft_page:'1'},{id:'B5',draft:'y',draft_version:'SPK-2025.02',draft_page:'2'}]},{format:'manual-draft/answer-1',rows:[{id:'B2',draft:'x',draft_version:'SPK-2025.02',draft_page:'1'}]},{format:'manual-draft/answer-1',rows:[{id:'B2',draft:'x',draft_version:'SPK-2025.02',draft_page:'1',extra:'x'},{id:'B5',draft:'y',draft_version:'SPK-2025.02',draft_page:'2'}]}])assert.throws(()=>D.apply(rows,JSON.stringify(bad)));
+const roundTrip=D.example(rows);assert.equal(roundTrip.format,'manual-draft/answer-1');assert.deepEqual(D.apply(rows,JSON.stringify(roundTrip)).map(r=>r.draft),rows.map(r=>r.value));
+assert.throws(()=>D.apply(rows,JSON.stringify({...roundTrip,model:'untrusted'})),/unexpected answer format/);
+assert.throws(()=>D.apply(rows,JSON.stringify({format:'manual-draft/answer-1',rows:roundTrip.rows.map(r=>({...r,draft:'=IMPORT()'}))})),/formula-like/);
+const empty=[{id:'C3',label:'证据待补',value:'',version:'SPK-2025.02',page:'3',quote:''}];assert.deepEqual(D.apply(empty,JSON.stringify(D.example(empty)))[0].draft,'');
+console.log('PASS DraftBridge source/apply/example, strict envelope, empty evidence and rejection cases');

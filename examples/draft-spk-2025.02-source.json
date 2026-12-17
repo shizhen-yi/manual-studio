@@ -1,0 +1,37 @@
+{
+  "format": "manual-draft/source-1",
+  "rows": [
+    {
+      "id": "B2",
+      "label": "产品定位",
+      "value": "桌面近场音箱，支持 USB-C 与蓝牙双输入",
+      "version": "SPK-2025.02",
+      "page": "1",
+      "quote": "Luma Dock 2 supports USB-C audio and Bluetooth inputs."
+    },
+    {
+      "id": "B5",
+      "label": "供电",
+      "value": "USB-C 5V/2A（电源适配器需另购）",
+      "version": "SPK-2025.02",
+      "page": "2",
+      "quote": "Power via USB-C, 5V/2A. A power adapter is sold separately."
+    },
+    {
+      "id": "C7",
+      "label": "蓝牙",
+      "value": "Bluetooth 5.3，AAC",
+      "version": "SPK-2025.02",
+      "page": "3",
+      "quote": "Bluetooth 5.3 with AAC codec support."
+    },
+    {
+      "id": "D4",
+      "label": "使用环境",
+      "value": "仅限室内桌面使用",
+      "version": "SPK-2025.02",
+      "page": "4",
+      "quote": "For indoor desktop use only."
+    }
+  ]
+}

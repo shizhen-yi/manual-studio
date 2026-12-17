@@ -1,0 +1,21 @@
+id,label,value,version,page,quote,draft,draft_version,draft_page
+B4,驱动单元,2×45 mm 全频单元,SPK-3.0,2,Driver: two 45 mm full-range units.,2×45 mm 全频单元,SPK-3.0,2
+B5,最大声压,89 dB SPL（1 m）,SPK-3.0,3,Maximum output is 89 dB SPL at 1 m.,91 dB SPL（1 m）,SPK-3.0,3
+B6,防护,不具备防水等级声明,SPK-3.0,4,,不具备防水等级声明,SPK-3.0,4
+B7,连接,USB-C 音频与 Bluetooth 5.3,SPK-3.0,5,Inputs include USB-C audio and Bluetooth 5.3.,USB-C 音频与 Bluetooth 5.3,SPK-2.0,5
+B8,待机功耗,低于 0.5 W,SPK-3.0,6,Standby power is below 0.5 W.,低于 0.5 W,SPK-3.0,7
+C1,包装清单,音箱×2、USB-C 线×1（不含适配器）,SPK-3.0,7,"Box includes two speakers and one USB-C cable; adapter is not included.",音箱×2、USB-C 线×1（含适配器）,SPK-2.0,7
+C2,配对方式,双音箱无线立体声,SPK-3.0,8,Pair two units for wireless stereo.,双音箱无线立体声,SPK-3.0,8
+C3,麦克风,,SPK-3.0,9,The product has no microphone.,无内置麦克风,SPK-3.0,9
+C4,延迟,约 45 ms（USB-C）,SPK-3.0,10,USB-C audio latency is approximately 45 ms.,约 30 ms（USB-C）,SPK-3.0,10
+C5,输入电压,5 V ⎓ 2 A,SPK-3.0,11,Rated input is 5 V DC at 2 A.,5 V ⎓ 2 A,SPK-3.0,12
+C6,尺寸,162 × 92 × 96 mm（单只）,SPK-3.0,12,"Each speaker measures 162 × 92 × 96 mm, including the grille.",162 × 92 × 96 mm（单只）,SPK-3.0,12
+C7,蓝牙编解码器,SBC、AAC,SPK-3.0,13,Supported codecs are SBC and AAC.,SBC、AAC,SPK-2.0,13
+D1,低音增强,关闭时不改变中频,SPK-3.0,14,"The bass enhancement setting does not change the midrange when off.",关闭时不改变中频,SPK-3.0,14
+D2,自动休眠,,SPK-3.0,15,The speaker enters sleep after 20 minutes without input.,20 分钟后自动休眠,SPK-3.0,15
+D3,工作温度,5–35 °C,SPK-3.0,16,Recommended operating temperature is 5–35 °C.,0–40 °C,SPK-3.0,17
+D4,材质,再生塑料外壳,SPK-3.0,17,Enclosure uses recycled plastic.,  再生塑料外壳  ,SPK-3.0,17
+D5,保修,24 个月有限保修,SPK-3.0,18,Limited warranty is 24 months.,12 个月有限保修,SPK-2.0,19
+E1,防水测试,未进行 IPX 测试,SPK-3.0,19,,通过 IPX4 测试,SPK-3.0,19
+E2,电池,不含电池，须连接 USB-C 使用,SPK-3.0,20,"The product does not contain a battery and must remain connected to USB-C.",不含电池，须连接 USB-C 使用,SPK-3.0,20
+E3,旋钮,顶部音量旋钮支持按压静音,SPK-3.0,21,The top volume knob can be pressed to mute.,顶部音量旋钮支持按压静音,SPK-3.0,21

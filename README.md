@@ -1,0 +1,51 @@
+# Manual Studio
+
+A draft and a spec sheet both say **“Power adapter included.”** Page 2 says it costs extra. Would your review process catch the mistake?
+
+**[Try the four-step review](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case)** · [Product case](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [How a shared mistake got through](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html) · [中文](README.zh-CN.md)
+
+[![Interactive case. Compare the draft against page 2 of the speaker manual.](docs/cover.png)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
+
+Manual Studio is an offline review workspace for technical writers and product managers. It keeps the text an editor can circulate for review separate from the brief a product owner can sign. No account, API key or backend is required. The sample product and reviewer roles are fictional.
+
+## Try to break the review
+
+1. **[Check the matching draft](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case).** Read the passage, then choose **Review release**. Download the decision log while the sign-off brief is locked.
+2. Choose **Load corrected sheet R2**, then **Use source**. Check the export and return to the release review.
+3. Click **Try a stale reply**. The previous batch's approval goes into the log and the new draft stays on hold.
+4. Review the source, enter a role and record what the passage says. Save the brief. Change the approval to a rejection and watch the brief lock again.
+
+[36-second bilingual walkthrough](docs/walkthrough.mp4) · [Example hold](examples/hold.json) · [Example handoff](examples/accepted.json) · [Download the offline edition](https://github.com/shizhen-yi/manual-studio/releases/latest)
+
+## What the AI can change
+
+[Replay a saved draft](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-trial). An AI session received [six fictional rows](examples/trial-en/source.json) and a [drafting skill](skills/manual-draft/SKILL.md). The [returned JSON](examples/trial-en/answer.json) proposed two claims and left four blank. Compare a 36-month warranty to a source that promises two years. An abstention keeps the row and citation visible.
+
+To use your own documents, open [the editor](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en). Import a redacted [CSV](examples/trial-en/sheet.csv). You can review a draft directly or export the reference fields through **AI draft** and bring back a response from an approved model. The app never sends your sheet to a model. Approval fields are outside the response schema.
+
+## What the tests cover
+
+| Check | Result on fixed examples | Inspect |
+| --- | --- | --- |
+| Reference consistency | 18 flags across 20 rows | [Values, citations and missing evidence](eval/README.md) |
+| Release decisions | 11 holds, 7 eligible for sign-off | [18 synthetic scenarios](eval/launch/results.json) |
+| Wording | 18 pairs covering negation, scope and ambiguous shipping language | [Phrase fixtures](eval/phrases.json) |
+
+These are development regressions. They include cases that exposed bugs and were then used to fix them. They do not measure model accuracy, user adoption or production reliability. The phrase checks cover limited wording about adapters and AAC. Always read the source.
+
+## Run locally
+
+Open `index.html` and choose **English** on the welcome screen. The [release](https://github.com/shizhen-yi/manual-studio/releases/latest) also includes standalone English and Chinese HTML files and the draft skill.
+
+```sh
+node --test tests/*.test.cjs
+node tools/build.cjs --check
+node eval/run.cjs
+node eval/launch/run.cjs
+node eval/phrases.cjs
+python3 tools/site.py ../public
+```
+
+[Browser tests and CSV format](docs/run.md) · [Review API](docs/gate-api.md) · [Design notes](docs/decisions.md) · [English retrospective](stories/retrospective.en.md)
+
+**Privacy.** Work lives in the current tab. Save before closing. Review files can contain omitted text, reasons and original passages. Use fictional inputs in public issues. A local record cannot verify identity or replace an authorized signature. The app never publishes the manual.

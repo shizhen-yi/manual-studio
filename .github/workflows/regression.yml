@@ -1,0 +1,25 @@
+name: Review regressions
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check imports, review rules and frozen examples
+        run: |
+          node --test tests/*.test.cjs
+          node tools/build.cjs --check
+          node eval/run.cjs
+          node eval/launch/run.cjs
+          node eval/phrases.cjs
+          python3 tools/site.py ../public
+          test -s ../public/studio.html
+          test -s ../public/studio-en.html

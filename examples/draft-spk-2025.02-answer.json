@@ -1,0 +1,29 @@
+{
+  "format": "manual-draft/answer-1",
+  "rows": [
+    {
+      "id": "B2",
+      "draft": "桌面近场音箱，支持 USB-C 与蓝牙双输入",
+      "draft_version": "SPK-2025.02",
+      "draft_page": "1"
+    },
+    {
+      "id": "B5",
+      "draft": "USB-C 5V/2A（标配电源适配器）",
+      "draft_version": "SPK-2025.02",
+      "draft_page": "2"
+    },
+    {
+      "id": "C7",
+      "draft": "Bluetooth 5.0，AAC",
+      "draft_version": "SPK-2025.02",
+      "draft_page": "3"
+    },
+    {
+      "id": "D4",
+      "draft": "支持 IP67 防水",
+      "draft_version": "SPK-2025.02",
+      "draft_page": "4"
+    }
+  ]
+}

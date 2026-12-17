@@ -1,0 +1,45 @@
+{
+  "dataset": "P05-launch-gate-synthetic-v1",
+  "batch": "LOT-08",
+  "expected": {"v2_clean":true,"v1_clean":true,"required_deleted":false,"semantic_contradiction":false,"receipt_revoke_and_replay":false,"wrong_conclusion_unchanged":4},
+  "audits": {
+    "v2_clean": {"schema":1,"input":"built_in","simulation":true,"version":"SPK-2025.02","fields":[
+      {"id":"B5","label":"包装清单","initial":{"value":"音箱×2、USB-C 线×1（不含适配器）","version":"SPK-2025.02","page":2},"flags":[],"value":"音箱×2、USB-C 线×1（不含适配器）","resolution":"adopt","reviewNote":"人工核对包装清单","source":{"cell":"B5","value":"音箱×2、USB-C 线×1（不含适配器）","version":"SPK-2025.02","page":2,"quote":"Adapter is not included."}},
+      {"id":"D4","label":"防护等级","initial":{"value":"无防水声明","version":"SPK-2025.02","page":4},"flags":[],"value":"无防水声明","resolution":"adopt","reviewNote":"人工核对防护页","source":{"cell":"D4","value":"无防水声明","version":"SPK-2025.02","page":4,"quote":"For indoor desktop use only."}},
+      {"id":"X1","label":"颜色","initial":{"value":"石墨黑","version":"SPK-2025.02","page":5},"flags":[],"value":"石墨黑","resolution":"adopt","reviewNote":"颜色与样机一致","source":{"cell":"X1","value":"石墨黑","version":"SPK-2025.02","page":5,"quote":"Finish: graphite black."}}
+    ]},
+    "v1_clean": {"schema":1,"input":"built_in","simulation":true,"version":"SPK-2024.06","fields":[
+      {"id":"B5","label":"包装清单","initial":{"value":"音箱×2（不含适配器）","version":"SPK-2024.06","page":2},"flags":[],"value":"音箱×2（不含适配器）","resolution":"adopt","reviewNote":"旧版人工核对","source":{"cell":"B5","value":"音箱×2（不含适配器）","version":"SPK-2024.06","page":2,"quote":"Power adapter not included."}},
+      {"id":"D4","label":"防护等级","initial":{"value":"无防水声明","version":"SPK-2024.06","page":4},"flags":[],"value":"无防水声明","resolution":"adopt","reviewNote":"旧版人工核对","source":{"cell":"D4","value":"无防水声明","version":"SPK-2024.06","page":4,"quote":"Indoor desktop use only."}},
+      {"id":"X1","label":"颜色","initial":{"value":"银灰","version":"SPK-2024.06","page":5},"flags":[],"value":"银灰","resolution":"adopt","reviewNote":"旧版颜色核对","source":{"cell":"X1","value":"银灰","version":"SPK-2024.06","page":5,"quote":"Finish: silver gray."}}
+    ]},
+    "required_deleted": {"schema":1,"input":"built_in","simulation":true,"version":"SPK-2025.02","fields":[
+      {"id":"B5","label":"包装清单","initial":{"value":"旧稿未采用","version":"SPK-2025.02","page":2},"flags":["wrong_value"],"value":null,"resolution":"remove","reviewNote":"人工否决，删除包装声明","source":{"cell":"B5","value":"音箱×2、USB-C 线×1（不含适配器）","version":"SPK-2025.02","page":2,"quote":"Adapter is not included."}},
+      {"id":"D4","label":"防护等级","initial":{"value":"无防水声明","version":"SPK-2025.02","page":4},"flags":[],"value":"无防水声明","resolution":"adopt","reviewNote":"人工核对防护页","source":{"cell":"D4","value":"无防水声明","version":"SPK-2025.02","page":4,"quote":"For indoor desktop use only."}}
+    ]},
+    "semantic_contradiction": {"schema":1,"input":"built_in","simulation":true,"version":"SPK-2025.02","fields":[
+      {"id":"B5","label":"蓝牙编解码器","initial":{"value":"支持 AAC","version":"SPK-2025.02","page":3},"flags":[],"value":"支持 AAC","resolution":"adopt","reviewNote":"结构化值已人工确认","source":{"cell":"B5","value":"支持 AAC","version":"SPK-2025.02","page":3,"quote":"AAC is not supported."}},
+      {"id":"D4","label":"防护等级","initial":{"value":"无防水声明","version":"SPK-2025.02","page":4},"flags":[],"value":"无防水声明","resolution":"adopt","reviewNote":"人工核对防护页","source":{"cell":"D4","value":"无防水声明","version":"SPK-2025.02","page":4,"quote":"For indoor desktop use only."}}
+    ]}
+  },
+  "replies": {
+    "v2_clean":[
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"B5","page":"2","decision":"approve","reviewer":"PM-A","note":"确认包装与原句一致"},
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"D4","page":"4","decision":"approve","reviewer":"PM-A","note":"确认无防水声明"},
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"X1","page":"5","decision":"approve","reviewer":"PM-A","note":"确认颜色"}
+    ],
+    "v1_clean":[
+      {"batch":"LOT-08","version":"SPK-2024.06","id":"B5","page":"2","decision":"approve","reviewer":"PM-B","note":"确认旧版包装"},
+      {"batch":"LOT-08","version":"SPK-2024.06","id":"D4","page":"4","decision":"approve","reviewer":"PM-B","note":"确认旧版防护"},
+      {"batch":"LOT-08","version":"SPK-2024.06","id":"X1","page":"5","decision":"approve","reviewer":"PM-B","note":"确认旧版颜色"}
+    ],
+    "required_deleted":[
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"B5","page":"2","decision":"approve","reviewer":"PM-A","note":"确认删除决定"},
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"D4","page":"4","decision":"approve","reviewer":"PM-A","note":"确认防护"}
+    ],
+    "semantic_contradiction":[
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"B5","page":"3","decision":"approve","reviewer":"PM-A","note":"确认结构化值"},
+      {"batch":"LOT-08","version":"SPK-2025.02","id":"D4","page":"4","decision":"approve","reviewer":"PM-A","note":"确认防护"}
+    ]
+  }
+}
