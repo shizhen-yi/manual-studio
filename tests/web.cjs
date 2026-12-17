@@ -19,7 +19,15 @@ async function verify(b,en,w){
  });
  const check=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflow');
  const visit=async tail=>{await p.goto(base+tail);await check()};
- const click=async selector=>{await p.locator(selector).click();await check()};
+ const click=async selector=>{
+  const link=p.locator(selector);
+  const target=await link.evaluate(el=>el.matches('a[href]:not([download])')?el.href:null);
+  if(target){
+   await Promise.all([p.waitForURL(target,{waitUntil:'load'}),link.click()]);
+   await p.locator('main').waitFor();
+  }else await link.click();
+  await check();
+ };
  const download=async selector=>{
   const [d]=await Promise.all([p.waitForEvent('download'),click(selector)]);
   return fs.readFileSync(await d.path(),'utf8');
