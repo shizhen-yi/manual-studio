@@ -2,7 +2,11 @@
 
 A draft and a spec sheet both say **“Power adapter included.”** Page 2 says it costs extra. Would your review process catch the mistake?
 
-**[Try the four-step review](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case)** · [Product case](https://shizhen-yi.github.io/shizhen-yi/manual-studio/) · [How a shared mistake got through](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html) · [中文](README.zh-CN.md)
+**[Review the packing list →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)** · [Offline HTML · choose “Download raw file”](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/manual-review.html)
+
+Choose whether to send the manual to print or check the original packing list. Download the review as a text file with the conflict, your choice and the next check. The exercise uses fictional records and cannot approve a release. [Hosted exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/manual-studio)
+
+**[Try the four-step review](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case)** · [How a shared mistake got through](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html) · [中文](README.zh-CN.md)
 
 [![Interactive case. Compare the draft against page 2 of the speaker manual.](docs/cover.png)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
 

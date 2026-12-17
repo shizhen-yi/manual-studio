@@ -2,6 +2,8 @@
 
 **[在线体验](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)　·　[中文复盘](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html)　·　[下载离线版本](https://github.com/shizhen-yi/manual-studio/releases/latest)　·　[English](README.md)　·　[36 秒双语演示](docs/walkthrough.mp4)　·　[产品决策与验证](docs/decisions.md)　·　[起草技能](skills/manual-draft/SKILL.md)**
 
+[英文审查练习](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)　选择是否放行，导出一份包含冲突证据和下一步核查事项的文本记录。这份记录不具备签发效力。
+
 手册写着“适配器随箱附送”，标准表也这么写。只有第 2 页原句说要另购。如果评审只数红色告警，这份手册会带着零差异通过。
 
 Manual Studio 用一台虚构音箱演示两个决定。**起草与审校** 让编辑从配置和引文中整理可追溯的手册。**上市评审** 让复核人判断这份稿子能否交给负责人签字。两者共用一份审校记录。应用只在浏览器里工作，可以完全离线使用。
