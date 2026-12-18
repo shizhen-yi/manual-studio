@@ -1,14 +1,18 @@
 # Manual Studio
 
-A draft and a spec sheet both say **“Power adapter included.”** Page 2 says it costs extra. Would your review process catch the mistake?
+**The draft and spec sheet both say “Power adapter included.” Would you send the manual to print?**　[中文](README.zh-CN.md)
 
-**[Make your own call on 40 cases →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html#T11)** · [中文](README.zh-CN.md)
+Check page 2 of the packing list for a fictional speaker. Either choice produces a local review record with your decision, the conflicting text and a next step.
+
+**[Make the print decision →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)**
+
+[![The draft and spec say the adapter is included. Page 2 of the packing list says it is sold separately.](docs/three-sources-en.svg)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
+
+[Download the offline checker](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/manual-review.html) · [Hosted exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/manual-studio)
+
+## Review 40 more claims
 
 Start with [the 24 W claim](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html#T11). Whose rating is it? Make a call, then open the original AI replies and two independent reviews. Try [the charging-time example](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html#U05) to see a miss in a later test. Download any row as CSV and import it in [the editor](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en) to run the review yourself.
-
-**[Review the packing list →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)** · [Offline HTML · choose “Download raw file”](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/manual-review.html)
-
-Choose whether to send the manual to print or check the original packing list. Download the review as a text file with the conflict, your choice and the next check. The exercise uses fictional records and cannot approve a release. [Hosted exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/manual-studio)
 
 **[Try the four-step review](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en-case)** · [How a shared mistake got through](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro-en.html)
 

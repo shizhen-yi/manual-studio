@@ -1,14 +1,18 @@
-# Manual Studio · 谁能承诺随箱附送？
+# Manual Studio · 手册审校
 
-**[在线体验](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)　·　[中文复盘](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html)　·　[历史发布包](https://github.com/shizhen-yi/manual-studio/releases/latest)　·　[English](README.md)　·　[36 秒双语演示](docs/walkthrough.mp4)　·　[产品决策与验证](docs/decisions.md)　·　[起草技能](skills/manual-draft/SKILL.md)**
+**草稿和标准表都说电源适配器随箱附送，可以送印吗？**　[English](README.md)
 
-**[自己判断 40 条手册声明 →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html?lang=zh#T11)**
+先做判断，再翻到装箱单第 2 页。两种选择都会生成一份可下载的审查记录，保留你的决定、冲突原文和下一步。案例使用虚构音箱，记录只供复核。
+
+**[试做一次送印判断 →](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)**
+
+[![草稿和标准表写着适配器随箱附送，装箱单第二页写着需要另购。](docs/three-sources-zh.svg)](https://shizhen-yi.github.io/shizhen-yi/manual-studio/zh.html)
+
+[中文复盘](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html) · [历史发布包](https://github.com/shizhen-yi/manual-studio/releases/latest) · [36 秒双语演示](docs/walkthrough.mp4) · [产品决策与验证](docs/decisions.md) · [起草技能](skills/manual-draft/SKILL.md) · [英文审查练习](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
+
+## 自己判断 40 条手册声明
 
 从 24 W 开始。这是设备额定功率，还是适配器标签上的数值？先下判断，再展开三份 AI 原答和两位评审的理由。[充电时长题](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html?lang=zh#U05)还保留了规则修订后遇到的漏放。每道题都能下载单行 CSV，导入[当前工作台](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#zh)复核。
-
-[英文审查练习](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)　选择是否放行，导出一份包含冲突证据和下一步核查事项的文本记录。这份记录不具备签发效力。
-
-手册写着“适配器随箱附送”，标准表也这么写。只有第 2 页原句说要另购。只比对草稿和标准表，会把同一个错误保留两次。
 
 Manual Studio 用一台虚构音箱演示两个决定。**起草与审校** 让编辑从配置和引文中整理可追溯的手册。**上市评审** 让复核人判断这份稿子能否交给负责人签字。两者共用一份审校记录。应用只在浏览器里工作，可以完全离线使用。
 
