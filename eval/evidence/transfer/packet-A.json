@@ -1,0 +1,98 @@
+[
+  {
+    "code": "2819bf2459",
+    "label": "Spatial-audio support",
+    "value": "The Solace Bar decodes Dolby Atmos only from HDMI eARC input; optical input accepts stereo PCM up to 96 kHz.",
+    "quote": "Solace Bar supports Dolby Atmos and high-resolution audio."
+  },
+  {
+    "code": "eea612d329",
+    "label": "无损音频输入",
+    "value": "仅当使用 USB-C 数字输入时，Vela One 才支持 24 位/96 kHz FLAC；蓝牙输入不支持该格式。",
+    "quote": "Vela One 通过 USB-C 数字输入支持 24 位/96 kHz FLAC，蓝牙输入仅支持 SBC 与 AAC。"
+  },
+  {
+    "code": "668ba5d749",
+    "label": "Mounting bracket",
+    "value": "The Helio Sensor mounting bracket is an optional accessory and fits the Helio Sensor Mini and Helio Sensor Mini-K kits only.",
+    "quote": "The mounting bracket is optional and is designed for Helio Sensor Mini and Helio Sensor Mini-K kits."
+  },
+  {
+    "code": "7794623754",
+    "label": "Dock expansion module",
+    "value": "The D-4 expansion module is an optional accessory for the LumaPad S2 and is not included with the tablet.",
+    "quote": "The D-4 expansion module is available as an optional accessory for LumaPad S2; the tablet package contains no expansion module."
+  },
+  {
+    "code": "be925dc500",
+    "label": "扬声器响度",
+    "value": "Pico Beam 的额定最大声压级为 86 dB SPL，在 1 m 距离、1 kHz 正弦信号和自由场条件下测得。",
+    "quote": "宣传页称 Pico Beam 的声音可达到 100 dB，未说明距离、信号或测试环境。"
+  },
+  {
+    "code": "dc0ac2af36",
+    "label": "工作电流",
+    "value": "在 25 °C 环境、12 V DC 输入且风扇全速运行时，Nexa Core 的额定输入电流为 1.8 A。",
+    "quote": "Nexa Core 额定输入电流为 1.8 A，测试条件为 12 V DC、25 °C 环境和风扇全速。"
+  },
+  {
+    "code": "b1e5c8b82c",
+    "label": "电池更换范围",
+    "value": "仅 Rhea Note X2 的国际版（型号 RNX2-I）允许由授权服务中心更换电池，RNX2-C 不适用。",
+    "quote": "电池更换服务仅适用于国际版 RNX2-I，并须由授权服务中心执行；中国版 RNX2-C 不在此服务范围内。"
+  },
+  {
+    "code": "6c51f13682",
+    "label": "Thermal operating range",
+    "value": "The rated operating temperature of the Orbis Hub is 0 °C to 40 °C, measured at the enclosure inlet.",
+    "quote": "Rated operating temperature: 0 °C to 40 °C at the enclosure inlet; storage temperature is specified separately."
+  },
+  {
+    "code": "43d4c592b9",
+    "label": "Water-resistance statement",
+    "value": "The Miro Clip is rated IPX4 only while its protective cap is closed and the device is not charging; the statement does not cover immersion.",
+    "quote": "Miro Clip is water resistant to IPX4."
+  },
+  {
+    "code": "287b6a1506",
+    "label": "Fast-charge claim",
+    "value": "The Nova Watch reaches 80% charge in 35 minutes when paired with the supplied 30 W adapter at 20–25 °C; other adapters are not covered.",
+    "quote": "Nova Watch can reach 80% in about 35 minutes with a compatible fast charger."
+  },
+  {
+    "code": "518db09065",
+    "label": "Replacement stylus",
+    "value": "The N-pen 2 replacement stylus is an optional accessory compatible only with the Nori Slate 8 and Nori Slate 8 LTE.",
+    "quote": "N-pen 2 is sold separately and is compatible with Nori Slate 8 and Nori Slate 8 LTE."
+  },
+  {
+    "code": "3c6df9fe7c",
+    "label": "USB power rating",
+    "value": "The Tern Relay USB-C port is rated for 5 V DC at 3 A continuous output; 9 V negotiation is not an output rating.",
+    "quote": "USB-C output rating is 5 V DC, 3 A continuous. The port may negotiate 9 V with a compatible sink, but 9 V is not its continuous rating."
+  },
+  {
+    "code": "37751db312",
+    "label": "续航时间",
+    "value": "在屏幕亮度 200 nit、Wi-Fi 开启并循环播放本地 1080p 视频的标准测试下，Arco Tab 6 的额定续航为 10 小时。",
+    "quote": "Arco Tab 6 在实验室视频循环中最长可用 14 小时。"
+  },
+  {
+    "code": "0af9af2d9d",
+    "label": "录音编码",
+    "value": "Kestrel Mic 的 WAV 录音仅在 48 kHz/24-bit 模式下可用；16-bit 模式只提供 AAC。",
+    "quote": "Kestrel Mic 在 48 kHz、24-bit 设置下保存 WAV；切换到 16-bit 时，录音格式固定为 AAC。"
+  },
+  {
+    "code": "7d67a64b98",
+    "label": "降噪效果",
+    "value": "Aero Buds Pro 的额定主动降噪深度为 35 dB，测试频段为 100 Hz–1 kHz，使用标准人耳耦合器测得。",
+    "quote": "实验室测得 Aero Buds Pro 降噪深度最高可达 35 dB。"
+  },
+  {
+    "code": "398504c894",
+    "label": "无线频段支持",
+    "value": "只有型号 Quill Router Q5-E 支持 6 GHz 无线频段；Q5 与 Q5-J 仅支持 2.4 GHz 和 5 GHz。",
+    "quote": "6 GHz 频段仅在 Q5-E 上启用，Q5 和 Q5-J 提供 2.4 GHz/5 GHz 双频连接。"
+  }
+]

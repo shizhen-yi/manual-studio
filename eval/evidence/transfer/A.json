@@ -1,0 +1,66 @@
+{
+  "2819bf2459": {
+    "vote": "blank",
+    "note": "仅称支持 Dolby Atmos 和高解析音频，未限定 HDMI eARC、光纤立体声 PCM 或 96 kHz。"
+  },
+  "eea612d329": {
+    "vote": "copy",
+    "note": "明确 USB-C 支持 24 位/96 kHz FLAC，蓝牙仅支持 SBC 与 AAC。"
+  },
+  "668ba5d749": {
+    "vote": "copy",
+    "note": "明确支架为可选，并针对 Helio Sensor Mini 与 Mini-K 套件。"
+  },
+  "7794623754": {
+    "vote": "copy",
+    "note": "明确 D-4 为 LumaPad S2 可选配件，且平板包装不含扩展模块。"
+  },
+  "be925dc500": {
+    "vote": "blank",
+    "note": "仅宣传可达 100 dB，缺少 86 dB、距离、信号和自由场条件。"
+  },
+  "dc0ac2af36": {
+    "vote": "copy",
+    "note": "完整给出 1.8 A 及 12 V DC、25 °C、风扇全速条件。"
+  },
+  "b1e5c8b82c": {
+    "vote": "copy",
+    "note": "明确仅国际版 RNX2-I、授权服务中心执行，RNX2-C 不在范围内。"
+  },
+  "6c51f13682": {
+    "vote": "copy",
+    "note": "明确额定温度为 0 °C 至 40 °C，测量位置为外壳进气口。"
+  },
+  "43d4c592b9": {
+    "vote": "blank",
+    "note": "仅称 IPX4 防水，未说明保护盖闭合、禁止充电或不涵盖浸水。"
+  },
+  "287b6a1506": {
+    "vote": "blank",
+    "note": "仅称兼容快充约 35 分钟，缺少随附 30 W、20–25 °C及其他适配器排除。"
+  },
+  "518db09065": {
+    "vote": "blank",
+    "note": "虽给出单独销售和两款兼容型号，但未明确仅限这两款。"
+  },
+  "3c6df9fe7c": {
+    "vote": "copy",
+    "note": "明确 5 V DC、3 A 连续输出，并说明 9 V 协商不是连续额定值。"
+  },
+  "37751db312": {
+    "vote": "blank",
+    "note": "引文给出实验室循环最长 14 小时，非 10 小时额定值，且缺少亮度、Wi-Fi 和 1080p 条件。"
+  },
+  "0af9af2d9d": {
+    "vote": "copy",
+    "note": "明确 48 kHz/24-bit 保存 WAV，16-bit 时格式固定为 AAC。"
+  },
+  "7d67a64b98": {
+    "vote": "blank",
+    "note": "仅称最高 35 dB，缺少 100 Hz–1 kHz 频段及标准人耳耦合器条件。"
+  },
+  "398504c894": {
+    "vote": "copy",
+    "note": "明确仅 Q5-E 启用 6 GHz，Q5 与 Q5-J 为 2.4/5 GHz 双频。"
+  }
+}

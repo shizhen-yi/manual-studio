@@ -37,6 +37,8 @@ node tools/build.cjs --check
 node eval/run.cjs
 node eval/launch/run.cjs
 node eval/phrases.cjs
+node eval/evidence/run.cjs
+node eval/evidence/transfer.cjs
 python3 tools/site.py ../public
 python3 tools/standalone.py ../manual-studio.html
 ```
@@ -48,6 +50,9 @@ for BROWSER in chromium webkit
 do
   export BROWSER
   node tests/web.cjs ../public
+  node tests/field-ui.cjs ../public/studio.html
+  node tests/batch-ui.cjs ../public/studio.html
+  node tests/view-test.cjs ../public/evidence.html
   node tests/test.cjs
   node tests/import.cjs
   node tests/launch.cjs
@@ -56,3 +61,5 @@ done
 ```
 
 Use `node tools/build.cjs` to rebuild the demo and trial bundles after intentional fixture changes. The offline packer embeds local CSS, SVG and scripts with content hashes. It never reads browser imports. Keep review notes and credentials out of fixtures.
+
+The [evidence reader](../eval/evidence/README.md) is built with the site. Import its CSV to reproduce a draft that copies the reference exactly. Each row retains its original language.

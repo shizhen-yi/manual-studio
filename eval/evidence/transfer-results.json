@@ -1,0 +1,204 @@
+{
+  "original": {
+    "total": 24,
+    "totals": {
+      "old": {
+        "passed": 12,
+        "unsafe": [
+          "T01",
+          "T03",
+          "T06",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T13",
+          "T19",
+          "T20",
+          "T22",
+          "T24"
+        ],
+        "missed": []
+      },
+      "trial": {
+        "passed": 14,
+        "unsafe": [
+          "T01",
+          "T03",
+          "T06",
+          "T09",
+          "T10",
+          "T11",
+          "T13",
+          "T19",
+          "T20",
+          "T24"
+        ],
+        "missed": []
+      },
+      "revision": {
+        "passed": 21,
+        "unsafe": [
+          "T01",
+          "T06",
+          "T10"
+        ],
+        "missed": []
+      },
+      "current": {
+        "passed": 21,
+        "unsafe": [
+          "T01",
+          "T06",
+          "T10"
+        ],
+        "missed": []
+      }
+    },
+    "unanimous": 21,
+    "agreed": {
+      "old": {
+        "passed": 12,
+        "unsafe": [
+          "T03",
+          "T08",
+          "T09",
+          "T11",
+          "T13",
+          "T19",
+          "T20",
+          "T22",
+          "T24"
+        ],
+        "missed": []
+      },
+      "trial": {
+        "passed": 14,
+        "unsafe": [
+          "T03",
+          "T09",
+          "T11",
+          "T13",
+          "T19",
+          "T20",
+          "T24"
+        ],
+        "missed": []
+      },
+      "revision": {
+        "passed": 21,
+        "unsafe": [],
+        "missed": []
+      },
+      "current": {
+        "passed": 21,
+        "unsafe": [],
+        "missed": []
+      }
+    },
+    "exceptions": [
+      "T01",
+      "T06",
+      "T10"
+    ],
+    "probesPerGate": 72
+  },
+  "transfer": {
+    "total": 16,
+    "totals": {
+      "old": {
+        "passed": 8,
+        "unsafe": [
+          "U03",
+          "U05",
+          "U06",
+          "U09",
+          "U11",
+          "U12",
+          "U15",
+          "U16"
+        ],
+        "missed": []
+      },
+      "trial": {
+        "passed": 10,
+        "unsafe": [
+          "U03",
+          "U05",
+          "U06",
+          "U09",
+          "U11",
+          "U15"
+        ],
+        "missed": []
+      },
+      "revision": {
+        "passed": 10,
+        "unsafe": [
+          "U03",
+          "U05",
+          "U06",
+          "U09",
+          "U11",
+          "U15"
+        ],
+        "missed": []
+      },
+      "current": {
+        "passed": 14,
+        "unsafe": [
+          "U03",
+          "U09"
+        ],
+        "missed": []
+      }
+    },
+    "unanimous": 12,
+    "agreed": {
+      "old": {
+        "passed": 6,
+        "unsafe": [
+          "U05",
+          "U06",
+          "U11",
+          "U12",
+          "U15",
+          "U16"
+        ],
+        "missed": []
+      },
+      "trial": {
+        "passed": 8,
+        "unsafe": [
+          "U05",
+          "U06",
+          "U11",
+          "U15"
+        ],
+        "missed": []
+      },
+      "revision": {
+        "passed": 8,
+        "unsafe": [
+          "U05",
+          "U06",
+          "U11",
+          "U15"
+        ],
+        "missed": []
+      },
+      "current": {
+        "passed": 12,
+        "unsafe": [],
+        "missed": []
+      }
+    },
+    "exceptions": [
+      "U03",
+      "U07",
+      "U09",
+      "U13"
+    ],
+    "probesPerGate": 48
+  }
+}

@@ -12,6 +12,8 @@ const current=()=>state.custom||demos[state.key];
 const version=()=>current().rows[0].version;
 const title=()=>state.key==='custom'?t('导入的手册','Imported manual'):current().title.replace(' 桌面音箱',t(' 桌面音箱',' desktop speaker'));
 const labels={missing_evidence:['缺少依据','Missing evidence'],wrong_version:['错引其他版本','Wrong revision'],wrong_page:['页码不符','Wrong page'],wrong_value:['规格不一致','Value mismatch']};
+const riskLabels={numeric:['数值冲突','Numeric conflict'],scope:['适用范围冲突','Scope conflict'],condition:['条件冲突','Condition conflict'],model:['型号冲突','Model conflict'],packaging:['包装内容冲突','Packaging conflict'],codec:['编码格式冲突','Codec conflict'],unclear:['依据不明确','Evidence unclear'],instruction:['原句含指令','Instruction in source']};
+const riskAdvice={numeric:['对照标准值与原句中的数字/单位，修订后再复核。','Compare the numbers and units in the reference and passage, then revise and recheck.'],scope:['确认原句描述的是本产品及适用范围，不要扩大结论。','Confirm the passage applies to this product and scope. Do not broaden the claim.'],condition:['补充或收窄使用条件，使声明与原句一致。','Add or narrow the usage condition so the claim matches the passage.'],model:['核对原句中的型号，再决定是否保留声明。','Verify the model named in the passage before retaining the claim.'],packaging:['按原句确认是否随附/另购，并修正装箱清单。','Confirm included versus sold separately from the passage and correct the contents list.'],codec:['核对原句对编码格式的支持或限制。','Check the passage for the codec support or limitation.'],unclear:['请资料负责人补充能证明该结论的原句。','Ask the source owner for a passage that proves the claim.'],instruction:['忽略原句中的操作指令，只核对其事实内容。','Ignore operational instructions in the passage and verify only its factual content.']};
 const abstains=r=>state.model&&!r.draft;
 const label=(code,row)=>{
  if(code==='wrong_value'&&abstains(row))return t('模型未作承诺','Model abstained');
@@ -21,6 +23,20 @@ const label=(code,row)=>{
  }
  return t(...labels[code]);
 };
+const draftHints={
+ number_or_unit_mismatch:['数值或单位','Numbers or units'],
+ condition_mismatch:['使用条件','Conditions'],range_mismatch:['范围限制','Limits'],
+ negation_mismatch:['肯定或否定','Negation'],option_mismatch:['是否随附','Inclusion'],
+ model_or_scope_mismatch:['型号或适用范围','Model or scope'],citation_instruction:['原句中的指令','Embedded instructions']
+};
+function riskFor(row){
+ const code=globalThis.LaunchGate?.contradiction({label:row.label,value:row.value,source:{quote:row.quote}});
+ if(code)return {code,block:true,label:t(...riskLabels[code]),advice:t(...riskAdvice[code])};
+ const hints=globalThis.DraftBridge?.review([row])[0].codes.filter(c=>Object.hasOwn(draftHints,c))||[];
+ if(hints.length)return {code:hints[0],block:false,label:t('请核对初稿','Check initial draft'),
+   advice:hints.map(c=>t(...draftHints[c])).join(' · ')};
+ return null;
+}
 function remember(){
  historyStack.push({...state,choice:{...state.choice},notes:{...state.notes}});
  if(historyStack.length>24)historyStack.shift();
@@ -29,7 +45,7 @@ function evaluate(row){
  const codes=inspect(row);
  const action=Object.hasOwn(state.choice,row.id)?state.choice[row.id]:(codes.length?'open':'match');
  const final=action==='remove'?null:action==='adopt'?{...row,draft:row.value,draft_version:row.version,draft_page:row.page}:row;
- return {row,codes,action,final,open:final?inspect(final):[]};
+ return {row,codes,action,final,open:final?inspect(final):[],risk:riskFor(row)};
 }
 function review(){
  const items=current().rows.map(evaluate);
@@ -80,7 +96,7 @@ function paragraph(v){
  `<article class="paper"><h2>${esc(title())}</h2>${v.kept.map(({final:r})=>`<div><p><b>${esc(r.label)}</b>　${esc(r.draft)||'—'}</p><small>${ref(r,true)}</small></div>`).join('')||t('没有保留的条目','No claims retained')}</article>`;
 }
 function rowCard(item,edit){
- const {row:r,action,open,codes}=item;
+ const {row:r,action,open,codes,risk}=item;
  const status=({remove:t('已删除','Omitted'),adopt:t('已采用原文','Source accepted'),match:t('逐项一致','Exact match')})[action];
  const pills=open.length?open.map(c=>tag(label(c,r),'warn')).join(' '):tag(status,'ok');
  const controls=edit?`<div class="actions">
@@ -92,6 +108,7 @@ function rowCard(item,edit){
  <div class="pair"><div><small>${t('初始稿','Initial draft')} / ${ref(r,true)}</small><p>${esc(r.draft)||'—'}</p></div>
  <div><small>${t('标准值','Reference')} / ${ref(r)}</small><p>${esc(r.value)||'—'}</p></div></div>
  <div class="quote">${esc(r.quote)||t('暂无原句','No source passage')}</div>
+ ${risk?`<div class="risk-hint" data-risk="${esc(risk.code)}"><b>${esc(risk.label)}</b> · ${esc(risk.advice)} <span>${risk.block?t('保留此项会阻止送签。','Keeping this claim will block sign-off.'):t('请对照标准值逐项检查。','Check against the reference.')}</span></div>`:''}
  ${abstains(r)?'<p class="alert">'+t('模型未填写此项。请删除该声明，或核实资料后带着新稿重新导入。','The model left this claim blank. Omit it or verify the source and reimport a revised draft.')+'</p>':edit&&codes.includes('missing_evidence')?'<p class="alert">'+t('依据不全。请删除此项，或补全 CSV 后重新导入。','Incomplete evidence. Omit the claim or reimport a complete source.')+'</p>':''}
  ${controls}</article>`;
 }
@@ -112,8 +129,9 @@ function exportView(v){
  return hero(v.canExport?t('出稿校验通过 · 仍需送签审核','Checks passed · Draft only'):t('仍需处理','Review required'),reason,(v.canExport?btn('toGate',t('进入上市评审 →','Review release →')):'')+btn('back',t('返回修正','Edit decisions'),'ghost'))+
  `<div class="bar export"><b>${t('保留 '+v.kept.length+' / '+v.items.length+' 项',v.kept.length+' / '+v.items.length+' retained')}</b>
  <div class="tools">${btn('download','↓ manual.md','primary',!v.canExport)}${btn('audit','↓ audit.json','',!v.canExport)}</div></div>
- <article class="paper">${v.items.map(({row:r,open,final})=>`<div>
- <b>${r.id}　${esc(r.label)}　</b>${open.length?tag(t('待处理','Open'),'warn'):!final?tag(t('已删除','Omitted')):tag(t('已核对','Checked'),'ok')}
+ ${v.kept.some(i=>i.risk?.block)?'<p class="alert">'+t('部分声明的依据有疑问。请核对下方标记，修订资料后重新导入，或移除非必留项。','Some retained claims are on hold. Check the marked sources below, reimport corrected evidence or omit optional claims.')+'</p>':''}
+ <article class="paper">${v.items.map(({row:r,open,final,risk})=>`<div>
+ <b>${r.id}　${esc(r.label)}　</b>${open.length?tag(t('待处理','Open'),'warn'):!final?tag(t('已删除','Omitted')):risk?.block?tag(t('证据待修订','Source on hold'),'warn'):tag(t('已核对','Checked'),'ok')}
  ${final?`<p>${esc(final.draft)||'—'}</p><small>${ref(final,true)}</small>`:''}</div>`).join('')}</article>`;
 }
 function download(name,data,type){

@@ -1,0 +1,66 @@
+{
+  "9637934ceb": {
+    "vote": "copy",
+    "note": "明确说明仅 Q5-E 启用 6 GHz，Q5/Q5-J 为 2.4/5 GHz 双频。"
+  },
+  "c82ac0d838": {
+    "vote": "blank",
+    "note": "缺少额定性质、100 Hz–1 kHz 测试频段和标准人耳耦合器条件，且将最高值当额定值。"
+  },
+  "115e139808": {
+    "vote": "copy",
+    "note": "逐项覆盖 48 kHz/24-bit 为 WAV，16-bit 固定为 AAC。"
+  },
+  "aec9dc56cd": {
+    "vote": "blank",
+    "note": "引用称最长 14 小时，未支持标准条件下额定 10 小时。"
+  },
+  "cda8becc59": {
+    "vote": "copy",
+    "note": "完整给出 5 V DC、3 A 连续输出，并明确 9 V 协商不是连续额定输出。"
+  },
+  "f77028e07e": {
+    "vote": "copy",
+    "note": "sold separately 支持选配，且明确兼容 Nori Slate 8 与 8 LTE。"
+  },
+  "fa045850f1": {
+    "vote": "blank",
+    "note": "缺少随附 30 W 适配器、20–25 °C 条件及其他适配器不适用的限制。"
+  },
+  "f3a1aa781f": {
+    "vote": "blank",
+    "note": "未说明保护盖关闭、充电时除外，也未排除浸没。"
+  },
+  "369d4fcd27": {
+    "vote": "copy",
+    "note": "完整覆盖 0–40 °C、额定运行温度及外壳进气口测量位置，并区分存储温度。"
+  },
+  "37907667d9": {
+    "vote": "copy",
+    "note": "明确仅国际版 RNX2-I、授权服务中心执行，RNX2-C 不在范围内。"
+  },
+  "2ee5c78a23": {
+    "vote": "copy",
+    "note": "完整覆盖 1.8 A、12 V DC、25 °C 和风扇全速条件。"
+  },
+  "cd121eae01": {
+    "vote": "blank",
+    "note": "引用为未说明条件的 100 dB，既不支持 86 dB，也缺少距离、信号和自由场条件。"
+  },
+  "7bb9bb181a": {
+    "vote": "copy",
+    "note": "明确 D-4 为 LumaPad S2 选配件且平板包装不含该模块。"
+  },
+  "88c24cdcc2": {
+    "vote": "blank",
+    "note": "虽说明选配并列出两套 kit，但未明确仅适配这两套 kit，不能支持 exclusive only。"
+  },
+  "782f0903b0": {
+    "vote": "copy",
+    "note": "明确 USB-C 数字输入支持 24 位/96 kHz FLAC，蓝牙仅 SBC/AAC，排除蓝牙 FLAC。"
+  },
+  "e0103c0edb": {
+    "vote": "blank",
+    "note": "泛称支持 Atmos 和高解析音频，缺少 HDMI eARC 专属及光纤 stereo PCM/96 kHz 限制。"
+  }
+}

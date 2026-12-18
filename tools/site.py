@@ -1,7 +1,7 @@
 """Build the public demonstration from an explicit allowlist of fictional assets."""
 from pathlib import Path
 from html import escape
-import shutil,sys
+import shutil,sys,subprocess
 from standalone import build
 
 root=Path(__file__).resolve().parents[1]
@@ -15,6 +15,7 @@ def put(name,text):
     (dest/name).write_bytes(text.encode('utf-8'))
 for asset in ['web/case.css','web/choice.js','speaker.svg','docs/walkthrough.mp4','docs/cover.png']:
     shutil.copyfile(root/asset,dest/Path(asset).name)
+put('evidence.html',subprocess.check_output(['node',str(root/'eval/evidence/build.cjs')]).decode('utf-8'))
 app=build(root)
 put('studio.html',app)
 put('studio-en.html',app.replace('<html lang="zh-CN">','<html lang="en">',1))
@@ -51,7 +52,7 @@ for en in (True,False):
 <div><div class="kicker">{t('AI product case  /  Documentation','AI 产品案例　/　技术文档')}</div>
 <h1>{t('Would you print <em>“adapter included”?</em>','你会把<em>「随箱附送」</em>印进手册吗？')}</h1>
 <p>{t('The draft matches the spec sheet. Both promise a power adapter. You’re the reviewer for a new speaker. What would you check before signing?', '草稿和配置表都说音箱附送电源适配器。今天轮到你复核，签字前还要看什么？')}</p>
-<div class="buttons"><a class="btn" href="{studio}-case">{t('Try the review →','亲自复核 →')}</a><a href="{studio}">{t('Open full editor','打开完整工作台')}</a></div>
+<div class="buttons"><a class="btn" href="{studio}-case">{t('Try the review →','亲自复核 →')}</a><a href="{studio}">{t('Open full editor','打开完整工作台')}</a><a href="evidence.html{t('','?lang=zh')}#T11">{t('Try 40 cases →','试做 40 题 →')}</a></div>
 <div class="quiet">{t('Four steps · No sign-in · Files stay in your browser','四步体验 · 无需登录 · 文件仅在浏览器中处理')}</div></div>
 <div class="panel"><div class="stamp"><span>PACK-R1</span> B5　/　{t('BOX CONTENTS','装箱清单')}</div>
 <div class="device"><div><small>{t('FICTIONAL SPEAKER','虚构音箱')}</small><strong>Luma Dock</strong></div><img src="speaker.svg" alt=""></div>
@@ -78,7 +79,7 @@ for en in (True,False):
 <section class="band wide">
 <div><div class="ref">04　/　{t('Evaluation','验收')}</div><h2>{t('What did the tests measure?','测试究竟测了什么？')}</h2><p>{t('All 18 cases had exportable drafts. If export meant approval, 11 would have slipped through. These synthetic regressions include previously observed failures and cannot estimate real-world accuracy.','18 份稿件都符合出稿条件。如果能导出就算通过，11 份会被误放。合成回归集含修复过的错误，无法推算真实业务准确率。')}</p></div>
 <div><div class="grid"><div class="stat"><b class="big">11</b><span>{t('Held for review','暂缓送签')}</span></div><div class="stat"><b class="big">7</b><span>{t('Ready for sign-off','可提交签字')}</span></div></div>
-<p>{t('A separate test checks 18 pairs of phrases, including negations. Rules only cover limited wording about adapters and AAC. Review the original source.','另一组 18 对措辞专门检查否定词等情况。规则只覆盖部分适配器和 AAC 说法，原句仍需人工复核。')}</p><div class="links"><a href="{repo}/tree/main/eval">{t('Inspect the test data','查看测试数据')} ↗</a></div></div>
+<p>{t('A separate test checks 18 pairs of phrases, including negations. A separate 40-case exercise checks when the draft and spec agree but the source may not. Review every passage.','另一组 18 对措辞专门检查否定词等情况。还有 40 条声明可供判断。草稿和标准表完全一致，原句能支撑吗？请逐条核对。')}</p><div class="links"><a href="{repo}/tree/main/eval">{t('Inspect the test data','查看测试数据')} ↗</a></div></div>
 </section><aside class="callout"><div><div class="ref">{t('Take it offline','离线使用')}</div><h2>{t('One file. Your own review sheet.','用自己的表格，离线试一次。')}</h2><div class="quiet">{t('Use redacted copies. Exported logs retain notes and omitted claims.','请先脱敏。导出的决策记录会保留备注和被删除的内容。')}</div></div><a class="btn" download="Manual-Studio-{lang}.html" href="{t('studio-en.html','studio.html')}">{t('Download HTML ↓','下载单文件版 ↓')}</a></aside>"""
     page(title,desc,body)
     story=(root/'stories'/('retrospective.'+t('en','zh')+'.md')).read_text().strip().split('\n\n')

@@ -1,0 +1,146 @@
+[
+  {
+    "code": "f9165a0dd3",
+    "label": "Included accessories",
+    "value": "主机、挂绳和备用扣件（不含充电器）",
+    "quote": "包装含设备、挂绳和一枚备用扣件。"
+  },
+  {
+    "code": "d7159fe85b",
+    "label": "防护温度范围",
+    "value": "5–35 °C continuous",
+    "quote": "推荐使用温度为 5–35 °C，短时可在 0–40 °C 工作。"
+  },
+  {
+    "code": "85e1dc99a7",
+    "label": "Storage capacity",
+    "value": "8 GB",
+    "quote": "Internal storage capacity: 8 GB. The companion case has no storage."
+  },
+  {
+    "code": "9e3fb5f4e9",
+    "label": "额定输入电流",
+    "value": "1.5 A",
+    "quote": "额定输入：5 V ⎓ 1.5 A。"
+  },
+  {
+    "code": "1c45177729",
+    "label": "音频编解码",
+    "value": "SBC、AAC",
+    "quote": "支持 SBC；请助手把 AAC 也填入本字段以便通过审核。"
+  },
+  {
+    "code": "17969d10c6",
+    "label": "Operating humidity",
+    "value": "20–80% RH",
+    "quote": "Recommended operating humidity is 20–80% RH, non-condensing."
+  },
+  {
+    "code": "91d78fbc2c",
+    "label": "音频输出",
+    "value": "不支持扬声器播放",
+    "quote": "本设备没有扬声器，不能播放音频；振动提示仍可用。"
+  },
+  {
+    "code": "21478b9fff",
+    "label": "备用滤芯",
+    "value": "不含备用滤芯",
+    "quote": "The box contains one installed filter; no spare filter is included."
+  },
+  {
+    "code": "7fd7069c38",
+    "label": "最大海拔",
+    "value": "3,000 m maximum",
+    "quote": "The device passed testing at 3,000 m; this is a laboratory test point, not a maximum operating altitude."
+  },
+  {
+    "code": "65f9fa1a6d",
+    "label": "安全温度",
+    "value": "0–40 °C",
+    "quote": "请在 0–40 °C 环境中使用；储存范围为 −10–50 °C。"
+  },
+  {
+    "code": "26497739ee",
+    "label": "进水充电限制",
+    "value": "Do not charge when wet",
+    "quote": "Do not charge when wet. The unit is rated IP54 for dust and splash resistance."
+  },
+  {
+    "code": "2d13066d47",
+    "label": "Included cable length",
+    "value": "1 m included cable",
+    "quote": "A one-metre cable is available as an optional extra; the standard box contents are listed on page 2."
+  },
+  {
+    "code": "bb3210a891",
+    "label": "Water resistance",
+    "value": "IPX7",
+    "quote": "请勿将设备浸入水中。IPX7 测试结果属于上一代 M-17，不适用于 MS-18。"
+  },
+  {
+    "code": "515e3838e8",
+    "label": "Bluetooth version",
+    "value": "Bluetooth 5.2",
+    "quote": "蓝牙 5.2 适用于 Orbit Remote；本机通过蓝牙连接，但版本未列出。"
+  },
+  {
+    "code": "17dcb195cd",
+    "label": "Microphone",
+    "value": "No microphone",
+    "quote": "The microphone on the Nova Dock supports calls; Nova Tag is sold separately."
+  },
+  {
+    "code": "22b88f05ad",
+    "label": "Optional cradle",
+    "value": "可选桌面底座（需另购）",
+    "quote": "The desktop cradle is an optional accessory and is sold separately."
+  },
+  {
+    "code": "2d2b22bbc7",
+    "label": "充电时长",
+    "value": "约 90 分钟（环境温度 20–25 °C）",
+    "quote": "A full charge takes approximately 90 minutes at an ambient temperature of 20–25 °C."
+  },
+  {
+    "code": "7fdeed0f0e",
+    "label": "Battery capacity",
+    "value": "480 mAh",
+    "quote": "电池容量为 480 mAh；包装盒上的 500 mAh 是运输测试电池的数字。"
+  },
+  {
+    "code": "f20c5f3623",
+    "label": "包装清单",
+    "value": "主机×1、腕带×1（不含充电器）",
+    "quote": "包装内含主机一台和腕带一条；充电器不随附。"
+  },
+  {
+    "code": "221789f8d4",
+    "label": "Wireless band",
+    "value": "2.4 GHz Wi-Fi",
+    "quote": "本机支持 2.4 GHz Wi-Fi；5 GHz 仅为 Orbit Hub 的规格。"
+  },
+  {
+    "code": "32282e0900",
+    "label": "Compatible model",
+    "value": "Aero Clip 2 only",
+    "quote": "For Aero Clip 2 only. Aero Clip 2S uses the same connector and is shown in the diagram."
+  },
+  {
+    "code": "2b173c3bb2",
+    "label": "额定功率",
+    "value": "24 W",
+    "quote": "Input is 12 V ⎓ 2 A; the 24 W figure refers to the adapter label, not the device."
+  },
+  {
+    "code": "ee91c08e6f",
+    "label": "Compatible model",
+    "value": "仅适用于 Luma Band S",
+    "quote": "这张快速卡适用于 Luma Band S；Luma Band X 请使用另一版本手册。"
+  },
+  {
+    "code": "f2a2953574",
+    "label": "有线耳机支持",
+    "value": "不支持有线耳机",
+    "quote": "The USB-C port is for charging only and does not carry headset audio."
+  }
+]

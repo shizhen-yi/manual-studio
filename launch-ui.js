@@ -46,7 +46,9 @@ function showBridge(){
   try{
    parsed=DraftBridge.apply(rows,$('#response').value);
    el.className='success';
-   el.textContent=t('已绑定 '+rows.length+' 条来源，待核对 '+parsed.filter(x=>inspect(x).length).length+' 条。',rows.length+' sources linked. '+parsed.filter(x=>inspect(x).length).length+' rows need review.');
+   const draftRisks=parsed.filter(riskFor);
+   const blanks=parsed.filter(x=>!x.draft).length;
+   el.textContent=t('已绑定 '+rows.length+' 条来源，待核对 '+parsed.filter(x=>inspect(x).length).length+' 条。'+(blanks?'留空 '+blanks+' 条。':'')+'另有 '+draftRisks.length+' 条风险提示。',rows.length+' sources linked. '+parsed.filter(x=>inspect(x).length).length+' rows need review. '+(blanks?blanks+' blank. ':'')+draftRisks.length+' with source or drafting hints.');
    $('#useDraft').disabled=false;
   }catch(e){
    el.className='error';el.textContent=t('导入被拦截，请检查格式、字段和行号。原稿未改动。','Check the schema, fields and row IDs. Original draft unchanged.')+' · '+(e.code||'INVALID');
@@ -86,6 +88,7 @@ const problem=code=>({
  REQUIRED_ITEM:t('必留项缺失','Required claim missing'),ACCEPTED:t('已记录','Recorded'),
  EMPTY:t('未保留内容','No content')
 })[code]||code;
+const riskCopy=code=>[t(...riskLabels[code]),t(...riskAdvice[code])];
 function decorate(v){
  const place=$('#content');
  if(state.stage===5&&!gate)place.querySelector('h1').id='verdict';
@@ -133,14 +136,14 @@ function launchView(v){
  const issues=new Map(r.issues.map(x=>[x.id,x.code]));
  const items=gate.required.map(id=>{
   const f=gate.fields.find(x=>x.id===id),last=byId.get(id);
-  const code=issues.get(id),missing=!f||f.value===null,conflict=code==='QUOTE_CONFLICT';
+   const code=issues.get(id),missing=!f||f.value===null,conflict=code==='QUOTE_CONFLICT',risk=(!missing&&LaunchGate.contradiction(f))||'';
   return `<article class="finding ${code?'flagged':''}" id="sign-${id}">
    <div class="line"><b class="cell">${id}　${esc(f?.label)}</b>
    ${tag(code?problem(code):t('已复核','Approved'),code?'warn':'ok')}</div>
    ${missing?`<p class="alert">${t('该条必须保留。返回修正页恢复有依据的表述。','This claim is required. Restore its source value before sign-off.')}</p>`:`
    <div class="pair"><div><small>${t('待送签文本','Review copy')}</small><p>${esc(f.value)}</p></div>
    <div><small>${esc(gate.version)} · p. ${f.source.page}</small><p>${esc(f.source.quote)}</p></div></div>
-   ${conflict?`<p class="alert">${({codec:t('标准值和原句对 AAC 支持的描述相反。','The two sources disagree about AAC support. '),packaging:t('标准值和原句对适配器是否随附的描述相反。','The two sources disagree about whether the adapter is included. '),unclear:t('分开发货无法证明价格是否包含适配器。','A separate shipment does not establish what the price includes. ')})[LaunchGate.contradiction(f)]+t('登记退回后仍需负责人修订资料并重新送审。','After rejection, request a corrected sheet and a new review.')}</p>`:''}
+   ${risk?`<p class="alert gate-risk" data-risk="${esc(risk)}"><b>${esc(riskCopy(risk)[0])}</b> · ${esc(riskCopy(risk)[1])} ${t('送签已暂停，请修订后重新送审。','Sign-off paused. Revise and resubmit.')}</p>`:''}
    ${last?`<p class="receipt">${esc(last.reviewer)} · ${last.decision==='approve'?t('同意','Approved'):t('退回','Rejected')} · ${esc(last.note)}</p>`:''}
    <div class="bar"><span>${conflict&&state.key==='trap'?btn('repairCase',t('模拟收到修订表 R2 →','Load corrected sheet R2 →')):''}</span>
    <button class="${conflict?'':'primary'}" data-check="${id}">${conflict?(last?t('已退回 · 补充记录','Rejected · Add note'):t('登记退回','Record rejection')):last?t('更改结论','Revise review'):t('复核原句','Review source')}</button></div>`}
@@ -216,7 +219,11 @@ function handleLaunch(b){
  else if(key==='savedSource')saveJSON('source.json',(state.caseEn?globalThis.DraftTrialEN:globalThis.DraftTrial).input);
  else if(key==='guide')guide();
  else if(key==='trap'||key==='repairCase')exampleCase(key==='repairCase');
- else if(key==='record')saveJSON('decision.json',{...LaunchGate.dossier(gate),...(state.key==='repair'&&state.prior?{previousReview:state.prior}:{})});
+ else if(key==='record'){
+  const dossier=LaunchGate.dossier(gate);
+  const evidence=gate.fields.map(f=>{const reason=LaunchGate.contradiction(f);return reason?{id:f.id,reason}:null}).filter(Boolean);
+  saveJSON('decision.json',{...dossier,evidence,...(state.key==='repair'&&state.prior?{previousReview:state.prior}:{})});
+ }
  else if(key==='memo'&&gate&&LaunchGate.report(gate).ready){
   const lines=['# '+t('待签字 · 手册评审摘要','Awaiting signature · Manual review'),gate.batch+' · '+md(gate.version),
    t('本地评审建议。身份未经验证，尚未签字或发布。','Local recommendation. Reviewer identities unverified. Awaiting final approval.'),
