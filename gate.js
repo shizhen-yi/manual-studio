@@ -208,12 +208,14 @@
     }
     for(const id of pending)issues.push({code:'REQUIRED_ITEM',id});
     if(!state.fields.some(f=>f.value!==null))issues.push({code:'EMPTY',id:''});
+    // "ready" only unlocks the local brief. A receipt cannot grant release authority.
     return {ready:issues.length===0,issues,batch:state.batch,version:state.version,
+      identityVerified:false,authorizationRequired:true,releaseAuthorized:false,
       processed:state.required.filter(id=>latest.get(id)?.decision==='approve').length,
       total:state.required.length,conclusion:issues.length?'No-Go':'Go'};
   }
   function dossier(state){
-    return {schema:'manual-studio/review-1',scope:'local recommendation for sign-off',identityVerified:false,
+    return {schema:'manual-studio/review-1',scope:'local recommendation for sign-off',
       ...state,...report(state)};
   }
   return Object.freeze({create,receive,report,dossier,contradiction});

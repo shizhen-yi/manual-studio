@@ -44,6 +44,7 @@ footer{padding:18px 0 32px;border-top:1px solid var(--line);margin-top:28px}
 .step:last-child[aria-current=step]{background:var(--pine);color:#fff}.step:last-child[aria-current=step] span{color:#fff}
 .imports{display:flex;gap:6px}.upload{padding:11px 4px;font-size:13px}
 .gateTop{padding:26px 30px;border-radius:16px;background:#e1f0d7;border:1px solid #bdceae}.hold{background:#fff1df;border-color:#edceac}
+.gateTop.go{background:#edf3f6;border-color:#b1c9d5}.gateTop.go em{display:block;color:#22556d;margin-top:8px}
 .gateTop h1{font:650 clamp(32px,4vw,50px)/1.2 Georgia,serif;margin:18px 0 6px}
 .hold h1{color:#93371b}.gateTop em{font:550 clamp(17px,2.3vw,24px)/1.45 -apple-system,sans-serif;letter-spacing:0}
 .gateTop .tools{margin-top:20px}.gateTop p{max-width:67ch}

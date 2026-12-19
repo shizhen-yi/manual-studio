@@ -99,7 +99,7 @@ function decorate(v){
   const done=gate&&LaunchGate.report(gate).ready;
   if(state.stage===4 && isR2)messages[step-1]=t('新版送审稿已就绪。点击进入上市评审。','Check the revised draft, then choose Review release.');
   if(!isR2 && state.stage===3)messages[step-1]=t('表格与原句冲突。返回出稿页，进入上市评审。','Return to Export, then choose Review release.');
-  place.insertAdjacentHTML('afterbegin',`<div class="walk"><strong>${t('引导演示','Walkthrough')}　${step}/4</strong><span>${done?t('复核完成。可下载摘要，或更改结论。','Review complete. Save the brief or revise your decision.'):messages[step-1]}</span></div>`);
+  place.insertAdjacentHTML('afterbegin',`<div class="walk"><strong>${t('引导演示','Walkthrough')}　${step}/4</strong><span>${done?t('本地复核完成。下载摘要交授权人审阅，或更改结论。','Local review complete. Save the brief for sign-off or revise your decision.'):messages[step-1]}</span></div>`);
  }
  if(state.stage===0){
   if(state.model)place.querySelector('.hero p').textContent=t('当前稿由外部 JSON 导入。标准值、版本和引文保留原样。','The draft came from imported JSON. Source values, revisions and citations are unchanged.');
@@ -139,7 +139,7 @@ function launchView(v){
    const code=issues.get(id),missing=!f||f.value===null,conflict=code==='QUOTE_CONFLICT',risk=(!missing&&LaunchGate.contradiction(f))||'';
   return `<article class="finding ${code?'flagged':''}" id="sign-${id}">
    <div class="line"><b class="cell">${id}　${esc(f?.label)}</b>
-   ${tag(code?problem(code):t('已复核','Approved'),code?'warn':'ok')}</div>
+   ${tag(code?problem(code):t('已复核','Reviewed'),code?'warn':'ok')}</div>
    ${missing?`<p class="alert">${t('该条必须保留。返回修正页恢复有依据的表述。','This claim is required. Restore its source value before sign-off.')}</p>`:`
    <div class="pair"><div><small>${t('待送签文本','Review copy')}</small><p>${esc(f.value)}</p></div>
    <div><small>${esc(gate.version)} · p. ${f.source.page}</small><p>${esc(f.source.quote)}</p></div></div>
@@ -152,8 +152,8 @@ function launchView(v){
  const log=gate.history.slice().reverse().map(x=>`<li><b>${x.sequence.toString().padStart(2,'0')}　${esc(x.reply?.id)}　${problem(x.code)}</b> ${x.reply?esc([x.reply.batch,x.reply.version,'p. '+x.reply.page,x.reply.decision,x.reply.reviewer,x.reply.note].join(' · ')):''}</li>`).join('');
  return `<div class="gateTop ${r.ready?'go':'hold'}">
  <div class="line"><span class="eyebrow">REVIEW　/　${gate.batch}　·　${esc(gate.version)}</span>${tag(t('本地演练','Local exercise'))}</div>
- <h1 id="verdict">${r.conclusion} <em>${r.ready?t('可提交签字','Ready for sign-off'):t('暂缓送签','Hold for review')}</em></h1>
- <p>${r.ready?t('请由最终负责人核对整份手册并签字。本页不会对外发布。','Send the full manual to its owner for a final decision. Nothing is published here.'):
+ <h1 id="verdict">${r.ready?t('本地检查完成','Local checks complete'):'No-Go'} <em>${r.ready?t('仍需授权人签字','Authorized sign-off required'):t('暂缓送签','Hold for review')}</em></h1>
+ <p>${r.ready?t('回执未核验身份。请将整份手册和评审摘要交给有签字权限的负责人。本地记录不能授权送印。','Reviewer identities are unverified. Send the manual and brief to the authorized reviewer. This record cannot authorize printing.'):
  t(r.issues.length+' 项仍需处理。核对原句含义，证据不足就退回。',r.issues.length+' open. Check meaning against the passage. Reject unsupported claims.')}</p>
  <div class="tools">${btn('record',t('↓ 决策记录','↓ Decision JSON'),'')}${btn('memo',t('↓ 送签摘要','↓ Sign-off brief'),'primary',!r.ready)}${btn('back',t('返回修正','Edit draft'),'quiet')}</div></div>
  <div class="line intro"><h2>${t('关键条款','Required checks')}　${r.processed} / ${r.total}</h2>${btn('stale',t('模拟旧批次回复','Try a stale reply'),'quiet',!gate.fields.some(x=>x.value!==null))}</div>
@@ -225,8 +225,8 @@ function handleLaunch(b){
   saveJSON('decision.json',{...dossier,evidence,...(state.key==='repair'&&state.prior?{previousReview:state.prior}:{})});
  }
  else if(key==='memo'&&gate&&LaunchGate.report(gate).ready){
-  const lines=['# '+t('待签字 · 手册评审摘要','Awaiting signature · Manual review'),gate.batch+' · '+md(gate.version),
-   t('本地评审建议。身份未经验证，尚未签字或发布。','Local recommendation. Reviewer identities unverified. Awaiting final approval.'),
+  const lines=['# '+t('本地评审摘要 · 等待授权人签字','Local review brief · Authorized sign-off required'),gate.batch+' · '+md(gate.version),
+   t('本地评审建议。身份未经验证，尚未签字或发布。本记录不能授权送印。','Local recommendation. Reviewer identities unverified. Awaiting final approval. This brief cannot authorize printing.'),
    ...gate.fields.map(f=>{
     const last=gate.receipts.filter(r=>r.id===f.id).at(-1);
     const claim=f.value===null?t('已删除','Omitted'):md(f.value)+' · p. '+f.source.page;

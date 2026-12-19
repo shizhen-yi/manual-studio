@@ -40,7 +40,14 @@ async function verify(b,en,w){
  assert(await p.isHidden('#answer'));
  await click('.choice button:first-child');
  assert((await p.innerText('#answer')).includes('sold separately'));
+ const direct=await p.innerText('#review-record');
+ assert.match(direct,/NO SIGNATURE|未签发/);
  await click('.choice button:last-child');
+ const decision=await download('#download-review');
+ assert.equal(decision,await p.textContent('#review-record'));
+ assert.notEqual(decision,direct);
+ assert.match(decision,/Evidence-first review|先核对原文/);
+ assert.match(decision,/sold separately/);
  assert.equal(await p.getAttribute('.choice button:first-child','aria-pressed'),'false');
  await click('#answer a');
  await p.waitForSelector('#toGate');
@@ -55,7 +62,14 @@ async function verify(b,en,w){
  await click('#approve');
  const record=JSON.parse(await download('#record'));
  assert(record.ready&&record.previousReview.batch!==record.batch&&record.history[0].code==='BATCH');
+ for(const local of [record,record.previousReview]){
+  assert.equal(local.identityVerified,false);
+  assert.equal(local.authorizationRequired,true);
+  assert.equal(local.releaseAuthorized,false);
+ }
+ assert.match(await p.innerText('#verdict'),/Authorized sign-off required|仍需授权人签字/);
  const memo=await download('#memo');
+ assert.match(memo,/cannot authorize printing|不能授权送印/);
  assert.match(memo,/Page 2 confirms/);assert(!memo.includes('Power adapter included'));
  assert(!memo.includes('标配电源适配器'));
  if(en)assert(!/[\u4e00-\u9fff]/.test(memo));
@@ -68,7 +82,7 @@ async function verify(b,en,w){
   assert.equal(await p.getAttribute('html','lang'),en?'en':'zh-CN');
   await visit(start);
  }
- await click('nav a:nth-child(2)');
+ await click(en?'nav a[href="retro-en.html"]':'nav a[href="retro.html"]');
  assert(await p.locator('.story h2').count()>=4);
  await click('.story a[href*="-trial"]');
  await p.waitForSelector('#savedAnswer');

@@ -60,8 +60,14 @@ for en in (True,False):
 <div class="line"><span>{t('Spec sheet','标准表')}</span><b>{t('Power adapter included','标配电源适配器')}</b></div>
 <div class="line"><span>{t('Manual draft','手册草稿')}</span><b>{t('Power adapter included','标配电源适配器')}</b></div>
 <div class="row"><span class="badge">{t('Exact match','逐字一致')}</span><span>{t('Citation · p. 2','引用 · 第 2 页')}</span></div></div>
-<div class="choice"><button type="button" class="btn" data-response="{t('Hold the print run. The draft and the sheet share the same mistake.','先别送印。草稿和标准表把同一处错误抄了两遍。')}">{t('Send to print','送去印刷')}</button><button type="button" class="btn" data-response="{t('The source contradicts both copies. Request a corrected sheet before signing.','原句和两份材料都对不上，先请负责人修订标准表。')}">{t('Read page 2','翻到第 2 页')}</button></div>
-<div class="answer" id="answer" role="status" hidden><q lang="en">A power adapter is sold separately.</q><span id="feedback"></span><br><a href="{studio}-case">{t('Resolve this in the editor →','进入评审，处理这次冲突 →')}</a></div>
+<div class="choice"><button type="button" class="btn" data-path="direct" data-response="{t('Hold the print run. The draft and the sheet share the same mistake.','先别送印。草稿和标准表把同一处错误抄了两遍。')}">{t('Send to print','送去印刷')}</button><button type="button" class="btn" data-path="evidence" data-response="{t('The source contradicts both copies. Request a corrected sheet before signing.','原句和两份材料都对不上，先请负责人修订标准表。')}">{t('Read page 2','翻到第 2 页')}</button></div>
+<div class="answer" id="answer" hidden><q lang="en">A power adapter is sold separately.</q><span id="feedback" role="status"></span><br><a href="{studio}-case">{t('Resolve this in the editor →','进入评审，处理这次冲突 →')}</a>
+<section class="review" id="review" hidden>
+ <div class="review-head"><b>{t('REVIEW RECORD','审查记录')}</b><small>{t('DRAFT · NO SIGNATURE','草稿 · 未签发')}</small></div>
+ <pre tabindex="0" id="review-record"></pre>
+ <div class="review-actions"><button type="button" id="copy-review">{t('Copy record','复制记录')}</button><button type="button" id="download-review">{t('Download .txt','下载 .txt')}</button></div>
+ <small id="review-status" role="status"></small>
+</section></div>
 </div></section>
 <section class="band wide">
 <div><div class="ref">01　/　{t('The decision','产品取舍')}</div><h2>{t('Keep the draft moving. Make sign-off wait.','送审稿可以带着问题走。签字得等一等。')}</h2>
@@ -78,7 +84,7 @@ for en in (True,False):
 </section>
 <section class="band wide">
 <div><div class="ref">04　/　{t('Evaluation','验收')}</div><h2>{t('What did the tests measure?','测试究竟测了什么？')}</h2><p>{t('All 18 cases had exportable drafts. If export meant approval, 11 would have slipped through. These synthetic regressions include previously observed failures and cannot estimate real-world accuracy.','18 份稿件都符合出稿条件。如果能导出就算通过，11 份会被误放。合成回归集含修复过的错误，无法推算真实业务准确率。')}</p></div>
-<div><div class="grid"><div class="stat"><b class="big">11</b><span>{t('Held for review','暂缓送签')}</span></div><div class="stat"><b class="big">7</b><span>{t('Ready for sign-off','可提交签字')}</span></div></div>
+<div><div class="grid"><div class="stat"><b class="big">11</b><span>{t('Held for review','暂缓送签')}</span></div><div class="stat"><b class="big">7</b><span>{t('Passed local checks','通过本地检查')}</span></div></div>
 <p>{t('A separate test checks 18 pairs of phrases, including negations. A separate 40-case exercise checks when the draft and spec agree but the source may not. Review every passage.','另一组 18 对措辞专门检查否定词等情况。还有 40 条声明可供判断。草稿和标准表完全一致，原句能支撑吗？请逐条核对。')}</p><div class="links"><a href="{repo}/tree/main/eval">{t('Inspect the test data','查看测试数据')} ↗</a></div></div>
 </section><aside class="callout"><div><div class="ref">{t('Take it offline','离线使用')}</div><h2>{t('One file. Your own review sheet.','用自己的表格，离线试一次。')}</h2><div class="quiet">{t('Use redacted copies. Exported logs retain notes and omitted claims.','请先脱敏。导出的决策记录会保留备注和被删除的内容。')}</div></div><a class="btn" download="Manual-Studio-{lang}.html" href="{t('studio-en.html','studio.html')}">{t('Download HTML ↓','下载单文件版 ↓')}</a></aside>"""
     page(title,desc,body)

@@ -2,6 +2,8 @@
   "schema": "manual-studio/review-1",
   "scope": "local recommendation for sign-off",
   "identityVerified": false,
+  "authorizationRequired": true,
+  "releaseAuthorized": false,
   "batch": "LOT-09",
   "version": "PACK-R2",
   "fields": [
@@ -81,6 +83,8 @@
     "schema": "manual-studio/review-1",
     "scope": "local recommendation for sign-off",
     "identityVerified": false,
+    "authorizationRequired": true,
+    "releaseAuthorized": false,
     "batch": "LOT-08",
     "version": "PACK-R1",
     "fields": [

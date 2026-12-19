@@ -7,6 +7,28 @@ const init=()=>G.create(audit(),batch);
 const [r,...other]=replies.v2_clean;
 const complete=()=>[r,...other].reduce(G.receive,init());
 const ok=s=>G.report(s).ready;
+test('local readiness cannot authorize printing, even with every required receipt',()=>{
+ for(const state of [init(),complete(),G.receive(complete(),{...r,decision:'reject'})]){
+  for(const view of [G.report(state),G.dossier(state)]){
+   assert.equal(view.identityVerified,false);
+   assert.equal(view.authorizationRequired,true);
+   assert.equal(view.releaseAuthorized,false);
+  }
+ }
+ assert.equal(G.dossier(complete()).ready,true);
+ assert.equal(G.dossier(init()).ready,false);
+});
+test('published examples keep the authorization boundary in previous batches too',()=>{
+ for(const file of ['accepted','hold']){
+  let record=require('../examples/'+file+'.json');
+  while(record){
+   assert.equal(record.identityVerified,false);
+   assert.equal(record.authorizationRequired,true);
+   assert.equal(record.releaseAuthorized,false);
+   record=record.previousReview;
+  }
+ }
+});
 test('only the exact active batch and citation count',()=>{
  const state=complete();
  assert(ok(state));

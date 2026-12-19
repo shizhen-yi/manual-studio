@@ -27,7 +27,11 @@ async function run(browser,width){
  const audit=async()=>JSON.parse(await get('#record','decision.json'));
  const ready=async yes=>{
    assert.equal(await p.isEnabled('#memo'),yes);
-   assert((await p.innerText('#verdict')).startsWith(yes?'Go':'No-Go'));
+   const headline=await p.innerText('#verdict');
+   if(yes){
+    assert.match(headline,/Local checks complete|本地检查完成/);
+    assert.match(headline,/Authorized sign-off required|仍需授权人签字/);
+   }else assert(headline.startsWith('No-Go'));
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  };
  const lang=width===390?'#en':'';
@@ -42,7 +46,14 @@ async function run(browser,width){
  await sign('B5','Sold separately on page two');await ready(true);
  const approved=await audit();assert.notEqual(approved.batch,a.batch);
  assert.equal(approved.previousReview.history.at(-1).reply.decision,'reject');
- assert.match(await get('#memo','sign-off.md'),/Sold separately on page two/);
+ for(const item of [a,approved,approved.previousReview]){
+  assert.equal(item.identityVerified,false);
+  assert.equal(item.authorizationRequired,true);
+  assert.equal(item.releaseAuthorized,false);
+ }
+ const brief=await get('#memo','sign-off.md');
+ assert.match(brief,/Sold separately on page two/);
+ assert.match(brief,/cannot authorize printing|不能授权送印/);
  await sign('B5','Request supplier review',false);await ready(false);
  await sign('B5','Sold separately on page two');await ready(false);
  assert.equal((await audit()).history.at(-1).code,'DUPLICATE_RECEIPT');

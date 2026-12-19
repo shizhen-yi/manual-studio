@@ -39,6 +39,8 @@ To use your own documents, open [the editor](https://shizhen-yi.github.io/shizhe
 
 The editor highlights missing conditions, numerical differences and changes in meaning. A source conflict can still stop sign-off when an editor approves the draft. Download `decision.json` for the claim IDs and reason codes.
 
+**Who can sign?** The local tool never signs a manual. In [a completed example](examples/accepted.json), `ready: true` and `conclusion: "Go"` unlock a review brief. The record still says `identityVerified: false`, `authorizationRequired: true` and `releaseAuthorized: false`. Send the full manual and the brief to someone with sign-off authority. Never trigger printing from `ready`.
+
 On 24 new synthetic items, plain AI matched the locked key 19 times. The default and proposed Skills each matched 18. We kept the default. After the first revision, incorrect releases against the original key dropped from 8 to 6 on 16 fresh items. Four of the 16 labels drew disagreement. The current rules have since seen both sets. [Inspect the disagreements, original replies and separate replays](eval/evidence/README.md).
 
 ## What the tests cover
@@ -46,7 +48,7 @@ On 24 new synthetic items, plain AI matched the locked key 19 times. The default
 | Check | Result on fixed examples | Inspect |
 | --- | --- | --- |
 | Reference consistency | 18 flags across 20 rows | [Values, citations and missing evidence](eval/README.md) |
-| Release decisions | 11 holds, 7 eligible for sign-off | [18 synthetic scenarios](eval/launch/results.json) |
+| Release decisions | 11 holds, 7 passed local checks | [18 synthetic scenarios](eval/launch/results.json) |
 | Wording | 18 pairs covering negation, scope and ambiguous shipping language | [Phrase fixtures](eval/phrases.json) |
 
 These are development regressions. They include cases that exposed bugs and were then used to fix them. They do not measure model accuracy, user adoption or production reliability. The checks cover a limited set of units, conditions, models, packaging claims, codecs and embedded instructions. Always read the source.
