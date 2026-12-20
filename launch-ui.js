@@ -157,7 +157,7 @@ function launchView(v){
  t(r.issues.length+' 项仍需处理。核对原句含义，证据不足就退回。',r.issues.length+' open. Check meaning against the passage. Reject unsupported claims.')}</p>
  <div class="tools">${btn('record',t('↓ 决策记录','↓ Decision JSON'),'')}${btn('memo',t('↓ 送签摘要','↓ Sign-off brief'),'primary',!r.ready)}${btn('back',t('返回修正','Edit draft'),'quiet')}</div></div>
  <div class="line intro"><h2>${t('关键条款','Required checks')}　${r.processed} / ${r.total}</h2>${btn('stale',t('模拟旧批次回复','Try a stale reply'),'quiet',!gate.fields.some(x=>x.value!==null))}</div>
- <p class="micro">${t('内置前两版必审供电与环境，其余资料逐条复核保留项。规则只识别少数适配器与 AAC 表述。回执未核验身份。','Check power and environment for the first two samples, all retained claims otherwise. Rules cover limited adapter and AAC phrases. Identities are unverified.')}</p>
+ <p class="micro">${t('内置前两版必审供电与环境，其余资料逐条复核保留项。规则只识别部分表述，请核实数值、配件与适用对象。回执未核验身份。','Check power and environment for the first two samples, all retained claims otherwise. Rules cover limited phrases. Check which part each value belongs to. Identities are unverified.')}</p>
  ${flash?`<div class="notice" role="status">${esc(flash)}</div>`:''}
  ${items}
  <details ${log?'open':''}><summary>${t('回执记录','Receipt log')} · ${gate.history.length}</summary><ol>${log}</ol></details>

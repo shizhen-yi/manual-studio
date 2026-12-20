@@ -25,3 +25,7 @@ The UI accepts CSV and proposed draft JSON. Programmatic receipt ingestion is a 
 - When the browser downloads `decision.json`, it adds `evidence` to the dossier. Each entry has the retained claim's `id` and the rule's `reason`. The library's `dossier(state)` retains its earlier shape.
 
 See [the rule comparison](../eval/evidence/README.md) for missed conditions, false releases and disputed labels.
+
+## Checking the subject
+
+A short packaging status needs a specific label. For example, use `Charging cable` in place of `Contents`. An ambiguous item can produce `unclear`. A rating attached to a different device can produce `scope`. See [two sets of paired checks](../eval/subjects/README.md). The checker recognizes only a limited vocabulary. Always include a part name when another part appears on the same page. Start a new batch whenever a passage changes, even if the page number stays the same.

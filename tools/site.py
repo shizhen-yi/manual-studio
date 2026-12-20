@@ -1,6 +1,7 @@
 """Build the public demonstration from an explicit allowlist of fictional assets."""
 from pathlib import Path
 from html import escape
+import base64,hashlib,json
 import shutil,sys,subprocess
 from standalone import build
 
@@ -16,6 +17,14 @@ def put(name,text):
 for asset in ['web/case.css','web/choice.js','speaker.svg','docs/walkthrough.mp4','docs/cover.png']:
     shutil.copyfile(root/asset,dest/Path(asset).name)
 put('evidence.html',subprocess.check_output(['node',str(root/'eval/evidence/build.cjs')]).decode('utf-8'))
+# A self-contained exercise. Embed only the checked-in fictional rows.
+sheet=(root/'examples/subject-check.csv').read_text()
+note=(root/'web/subjects.html.in').read_text().replace('__SHEET__',json.dumps(sheet).replace('<',r'\u003c'))
+for tag,token in [('style','__CSS__'),('script','__JS__')]:
+    body=note.split('<'+tag+'>')[1].split('</'+tag+'>')[0]
+    digest=base64.b64encode(hashlib.sha256(body.encode()).digest()).decode('ascii')
+    note=note.replace(token,'sha256-'+digest)
+put('subjects.html',note)
 app=build(root)
 put('studio.html',app)
 put('studio-en.html',app.replace('<html lang="zh-CN">','<html lang="en">',1))
@@ -72,7 +81,7 @@ for en in (True,False):
 <section class="band wide">
 <div><div class="ref">01　/　{t('The decision','产品取舍')}</div><h2>{t('Keep the draft moving. Make sign-off wait.','送审稿可以带着问题走。签字得等一等。')}</h2>
 <p>{t('An editor needs a copy to discuss with the person who owns the packing list. That same copy can be unsafe to print. I separated the review file from the sign-off brief and tied each approval to a revision, page and batch.','编辑得有一份文件，才能把问题带给装箱清单负责人。我把送审稿和签字摘要拆开，后者逐条核对版本、页码和批次。')}</p>
-<div class="links"><a href="{retro}">{t('Read the design retrospective →','阅读完整复盘 →')}</a></div></div>
+<div class="links"><a href="subjects.html{t('','?lang=zh')}">{t('Whose 24 watts? Try two edits','24 瓦，写给谁的？试改两句')} →</a><a href="{retro}">{t('Read the design retrospective →','阅读完整复盘 →')}</a></div></div>
 <figure><video controls playsinline preload="metadata" src="walkthrough.mp4" aria-label="{t('Bilingual review walkthrough','双语操作演示')}"></video><figcaption class="quiet">00:36　·　{t('Bilingual walkthrough · Silent','中英双语操作演示 · 无声')}</figcaption></figure></section>
 <section class="band paired">
 <article><div class="ref">02　/　{t('AI drafting','AI 起草')}</div><h3>{t('What should a model leave blank?','模型应该把哪些行留空？')}</h3>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '__CSS__'; script-src '__JS__'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Whose 24 watts? A two-line documentation review</title>
+<meta name="description" content="Try two technical editing decisions. A worked example of testing a documentation checker with paired controls, revised pages and a real missed claim.">
+<style>
+:root{--ink:#252621;--paper:#faf6e9;--mark:#a3321c;--line:#c4beaa;--quiet:#655f53;color:var(--ink);background:#ece8dc;font:17px/1.56 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{width:min(100%,950px);margin:auto;background:var(--paper);padding:clamp(18px,5vw,66px);box-shadow:0 0 38px #372d1510;min-height:100vh}
+:lang(en)>[lang=zh-CN],:lang(zh)>[lang=en],[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--mark)}a:hover{color:var(--mark)}
+nav,footer,.top,.actions{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+nav,footer,.top,b.kind{font:600 .78rem/1.4 ui-monospace,monospace;letter-spacing:.06em}
+nav{border-bottom:3px double var(--ink);padding-bottom:16px}
+header{display:grid;grid-template-columns:1fr 156px;align-items:center;gap:2%}
+svg{order:2;display:block;width:100%;color:var(--ink)}h1,h2,blockquote{font-family:Georgia,"Songti SC",serif;font-weight:500;line-height:1.08}
+h1{margin:.46em 0 .2em;font-size:clamp(2.35rem,6.1vw,4.6rem);letter-spacing:-.045em;text-wrap:balance}
+h2{margin:1.15em 0 .35em;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.02em}
+p{margin:.65em 0 1.05em;text-wrap:pretty}
+header p{font-family:Georgia,"Songti SC",serif;font-size:1.22rem;line-height:1.48}
+.top,.kind{color:var(--mark)}.top{margin-top:20px}
+section{padding:1.25rem 0;display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:1.5rem;border-top:1px solid var(--ink)}
+blockquote{font-size:clamp(1.26rem,3.1vw,1.67rem);line-height:1.44;margin:.38em 0}
+section h2{font:600 1.04rem/1.4 system-ui,sans-serif;margin:.18em 0 .8em}
+.actions{justify-content:flex-start;gap:8px}
+button,.button{font:600 .92rem/1.35 system-ui,sans-serif;padding:11px 16px;color:inherit;background:none;border:1px solid var(--ink);cursor:pointer;border-radius:2px;min-height:44px}
+.button{background:var(--ink);color:var(--paper);text-decoration:none}button:hover,.button:hover,button[aria-pressed=true]{color:var(--paper);background:var(--mark);border-color:var(--mark)}
+:focus-visible{outline:3px solid #0f6970;outline-offset:4px}
+.done em{font-style:normal;background:linear-gradient(transparent 86%,#d95537aa 86%,#d95537aa 94%,transparent 94%)}
+.note{font-size:.95rem;color:var(--mark);margin:.7rem 0 0}.note:empty{margin:0}
+article{border-top:3px double var(--ink)}article p,article ol{max-width:68ch}
+ol{padding-left:1.25em}li+li{margin-top:.55em}li::marker{color:var(--mark);font-weight:bold}
+aside{margin:1.6rem 0;padding:1.1rem 0;border-block:1px solid var(--line)}
+code{font-size:.9em;color:var(--mark)}small{display:block;color:var(--quiet);margin-top:1.2em}
+footer{border-top:1px solid var(--ink);padding-top:1rem;margin-top:2rem}
+@media(max-width:670px){section{grid-template-columns:1fr;gap:.5rem}header{display:block}svg{width:86px;float:right;margin:16px 0 7px 6px}header p{font-size:1.08rem}nav{font-size:.72rem}nav button{padding:8px}.top{font-size:.7rem}footer{align-items:start;flex-direction:column}}
+@media(min-width:900px) and (max-height:680px){main{padding-block:18px}nav{padding-bottom:10px}.top{margin-top:12px}header p{font-size:1.09rem}h1{margin-top:.3em}section{padding-block:.85rem}blockquote{font-size:1.5rem}}
+@media print{nav,.actions,footer,button{display:none}main{padding:0;box-shadow:none}section,aside{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<nav><a id="home" href="index.html">MANUAL STUDIO</a><span>FIELD NOTES / 01</span><button id="lang" type="button">中文</button></nav>
+<div class="top"><span><span lang="en">FICTIONAL SPEAKER · REV. 7</span><span lang="zh-CN">虚构音箱 · 第七版</span></span><time datetime="2026-12-20">20 DEC 2026</time></div>
+<header>
+<svg viewBox="0 0 160 152" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<rect x="12" y="14" width="83" height="120" rx="8"/><rect x="17" y="19" width="73" height="110" rx="5"/>
+<circle cx="54" cy="45" r="13"/><circle cx="54" cy="45" r="8"/>
+<circle cx="54" cy="93" r="28"/><circle cx="54" cy="93" r="23"/><circle cx="54" cy="93" r="10"/>
+<path d="M95 116C116 118 107 145 129 144Q142 143 140 121M126 71V56M138 71V56" />
+<rect x="113" y="71" width="37" height="50" rx="5"/><path d="M120 84h23m-23 5h16m-16 5h13"/>
+<g stroke="#a3321c" stroke-linecap="round" stroke-width="2.4"><path d="M98 50Q120 22 146 31m-9-9 9 9-11 7"/><path d="M110 80C121 53 163 70 154 98S95 109 112 79"/></g>
+</svg>
+<div><h1><span lang="en">Whose 24 watts?</span><span lang="zh-CN">24 瓦，写给谁的？</span></h1>
+<p lang="en">The number was on the right page. It belonged to the wrong part. Which claims would you keep in the speaker manual?</p>
+<p lang="zh-CN">数字没抄错，页码也对。问题在于，它写的是哪件东西？下面两句话，你会保留哪一句？</p></div></header>
+<section id="pack"><div><b class="kind"><span lang="en">01 / BOX CONTENTS</span><span lang="zh-CN">01 / 装箱单</span>　P. 2</b>
+<blockquote lang="en">Adapter included. <em>Cable sold separately.</em></blockquote><blockquote lang="zh-CN">适配器随附。<em>线缆另售。</em></blockquote></div>
+<div><h2><span lang="en">“Cable included.”</span><span lang="zh-CN">“线缆随箱附送。”</span></h2>
+<div class="actions"><button data-v="keep"><span lang="en">Keep</span><span lang="zh-CN">保留</span></button><button data-v="hold"><span lang="en">Hold</span><span lang="zh-CN">退回</span></button></div>
+<p class="note" role="status"></p></div></section>
+<section id="watts"><div><b class="kind"><span lang="en">02 / ELECTRICAL RATINGS</span><span lang="zh-CN">02 / 功率表</span>　P. 4</b>
+<blockquote lang="en"><em>Speaker output 10 W.</em> Adapter output 24 W.</blockquote><blockquote lang="zh-CN"><em>音箱输出 10 W。</em>适配器输出 24 W。</blockquote></div>
+<div><h2><span lang="en">“Speaker output 10 W.”</span><span lang="zh-CN">“音箱输出 10 W。”</span></h2>
+<div class="actions"><button data-v="keep"><span lang="en">Keep</span><span lang="zh-CN">保留</span></button><button data-v="hold"><span lang="en">Hold</span><span lang="zh-CN">退回</span></button></div>
+<p class="note" role="status"></p></div></section>
+<article>
+<h2 lang="en">A one-word field can lose its subject</h2><h2 lang="zh-CN">表格里的主语去了哪里</h2>
+<p lang="en">In a spreadsheet, <i>Included</i> makes sense under <i>Cable</i>. Our checker silently treated that short answer as a claim about the adapter. Swap which item ships and it could stop the correct sentence, too. A second check collected wattages from the entire passage. It could find 24 W without ever asking what delivered it.</p>
+<p lang="zh-CN">在“线缆”栏填“随附”，编辑一眼就能看懂。旧校验器却把这个短答案默认算给适配器。调换两件物品的随附情况，正确稿也会被拦下。另一条规则把整段的功率汇总到一起，找到了 24 W，却没问是谁的输出。</p>
+<h2 lang="en">The check to add to a review</h2><h2 lang="zh-CN">给审校清单加三步</h2>
+<ol lang="en"><li>Read each cell as a sentence. Write down the part, the property and the value. Underline the shortest passage that supports all three.</li><li>Keep the citation fixed. Try a correct line and a near miss. Change just the value, or swap the part. A useful check must let the correction through as well as flag the mistake.</li><li>Move that passage to another page. Replay the earlier approval. If the old page still counts, ask for a fresh review before handing off the draft.</li></ol>
+<ol lang="zh-CN"><li>把单元格读成完整句子，写下部件、属性和值，划出能同时证明三者的最短原文。</li><li>保留同一条引文，写一条正确稿和一条很像的错稿。只改数值，或只改部件。检查错稿是否被拦住，也看改对后能否继续。</li><li>把引文挪到新页，再试一次旧回执。如果旧页的同意仍然有效，先请负责人重新核对。</li></ol>
+<aside><b lang="en">Try the paired edits in your own checker</b><b lang="zh-CN">拿这四行测试你的审校流程</b>
+<p lang="en">C1 and W1 should stop. C2 and W2 keep the very same sources and fix the claims. Import the CSV in the editor. At release review, download the decision JSON. Look for <code>packaging</code> and <code>scope</code>. A clear row still needs a human review.</p>
+<p lang="zh-CN">英文样表里，C1 和 W1 应当被拦下。C2 和 W2 只修正声明，引文不变。在工作台导入 CSV，进入送签评审，下载决策记录，查找 <code>packaging</code> 和 <code>scope</code>。没有触发规则的行仍需人工复核。</p>
+<div class="actions"><button class="button" id="csv"><span lang="en">Download four rows ↓</span><span lang="zh-CN">下载四行 CSV ↓</span></button><a id="editor" href="studio.html#en"><span lang="en">Open the editor →</span><span lang="zh-CN">打开工作台 →</span></a></div></aside>
+<h2 lang="en">A case that still slips through</h2><h2 lang="zh-CN">还有一条会漏掉</h2>
+<p lang="en">“The speaker supports AAC and SBC over Bluetooth. The transmitter supports aptX separately.” The field says only <i>Audio codec</i>. The revised check still accepts aptX after a reviewer agrees. Rename the field <i>Speaker codec</i> and the mismatch becomes visible. Add the missing noun before asking a model to rewrite the sentence.</p>
+<p lang="zh-CN">音箱支持 AAC 和 SBC，发射器另支持 aptX。表头只写“音频编码”时，审校人点同意，修订后的规则仍然会放过 aptX。把表头改成“音箱编码”，就能发现适用对象不对。请 AI 润色前，先把省略的主语写回来。</p>
+<p><a id="feedback" href="../feedback/?project=P04%2BP05&amp;task=subject&amp;lang=en"><span lang="en">Which line would you challenge? Share a fictional example →</span><span lang="zh-CN">你会质疑哪一行？用虚构例子告诉我 →</span></a></p>
+<small lang="en">Zack Shi · Written and tested with AI assistance. All examples are fictional. Your answers stay in this tab. Feedback opens a separate preview before any public submission.</small>
+<small lang="zh-CN">Zack Shi · AI 辅助撰写与测试。案例全部虚构，作答仅保存在当前页。反馈可先本地预览，再决定是否公开提交。</small>
+</article>
+<footer><a id="cases" href="evidence.html#T11"><span lang="en">Try 40 more claims</span><span lang="zh-CN">再看 40 条声明</span></a><a href="https://github.com/shizhen-yi/manual-studio/tree/main/eval/subjects"><span lang="en">Inspect the test data ↗</span><span lang="zh-CN">复核测试数据 ↗</span></a></footer>
+</main>
+<script>
+'use strict';
+const sheet=__SHEET__;
+const $=id=>document.getElementById(id);
+const choices=new Map();
+let zh=new URLSearchParams(location.search).get('lang')==='zh';
+function show(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=zh?'24 瓦，写给谁的？ · 手册审校札记':'Whose 24 watts? A two-line documentation review';
+  $('lang').textContent=zh?'English':'中文';
+  $('editor').href=zh?'studio.html#zh':'studio.html#en';
+  $('home').href=zh?'zh.html':'index.html';
+  $('cases').href='evidence.html'+(zh?'?lang=zh':'')+'#T11';
+  $('feedback').href='../feedback/?project=P04%2BP05&task=subject&lang='+(zh?'zh':'en');
+  for(const [id,v] of choices){
+    const item=$(id),pack=id==='pack',right=v===(pack?'hold':'keep');
+    item.classList.add('done');
+    item.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+    const prefix=right?(zh?'判断正确。':'Agreed. '):(zh?'再看划线处。':'Check the underlined words. ');
+    item.querySelector('.note').textContent=prefix+(pack?(zh?'随附的是适配器。线缆另售。':'Hold this line. Only the adapter is included.'):(zh?'10 W 是音箱的输出，可以保留。':'Keep 10 W. The 24 W rating belongs to the adapter.'));
+  }
+}
+$('lang').onclick=()=>{zh=!zh;show()};
+document.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{
+  choices.set(b.closest('section').id,b.dataset.v);show();
+});
+$('csv').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([sheet],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='subject-check.csv';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+show();
+</script></body></html>

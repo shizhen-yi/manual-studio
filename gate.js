@@ -64,23 +64,61 @@
   const normalized = text => text.normalize('NFKC').replaceAll('−','-').replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replaceAll('’',"'").toLowerCase().replace(/\s+/g,' ').trim();
   const parts = text => text.split(/[,;。!?()\n]|\.(?!\d)|\b(?:but|whereas|while|however|and|yet)\b|但是|但|而|另有|并且|且(?=不含|不支持)/).filter(Boolean);
   const accessories = [
-    /\badapters?\b|适配器/, /\bcables?\b|数据线|电源线|线缆|线材|usb[- ]?c\s*线/,
-    /\bchargers?\b|充电器/, /\bremotes?\b|遥控器/, /\bstands?\b|支架/,
-    /\b(?:cases?|pouch|bags?)\b|保护套|收纳包/, /\bdock\b|底座/, /\b(?:batteries|battery)\b|电池/, /\bcradles?\b|托架|充电座/, /\b(?:lanyards?|straps?)\b|挂绳|腕带/
+    /\b(?:adapters?|adaptors?|power suppl(?:y|ies))\b|适配器|电源模块/, /\bcables?\b|数据线|电源线|充电线|连接线|音频线|线缆|线材|usb[- ]?c\s*线/,
+    /\bchargers?\b|充电器|充电头/, /\bremotes?\b|遥控器/, /\bstands?\b|支架/,
+    /\b(?:cases?|pouch|bags?)\b|保护套|收纳包|充电盒/, /\b(?:docks?|docking station)\b|底座|扩展坞/, /\b(?:batteries|battery)\b|电池/, /\bcradles?\b|托架|充电座/, /\b(?:lanyards?|straps?)\b|挂绳|腕带/,
+    /\b(?:wall[- ]mount(?:ing)? kits?|mounting brackets?)\b|壁挂套件|安装支架/, /\b(?:ear ?pads?|ear cushions?|pads?)\b|耳垫/
   ];
   const codecs = /(?:^|[^a-z0-9])(aac|aptx(?:\s+hd)?|ldac|sbc|opus|flac|mp3|lc3)(?![a-z0-9])/g;
-  const negativePack = /\b(?:not (?:included|provided|supplied|in the box)|excluded|sold separately|optional|not bundled|purchased separately|extra cost|without|no)\b|另购|需购|另行购买|不(?:含|包含|附送|随附|提供|配备|标配)|does not (?:include|contain)|not supplied|must be purchased|另买|单售|未(?:附|含)|选配|另售|单独购买/;
-  const positivePack = /\b(?:includes?|included|supplied|in the box|bundled|standard|provided|comes with)\b|随(?:箱|附|机)|标配|包装内|内含|包含|附送|附带|配备/;
-  function packageFacts(s,short) {
+  const negativePack = /\b(?:not (?:included|provided|supplied|in the box)|excluded|sold separately|optional|not bundled|purchased separately|extra cost|without|no)\b|另购|需购|另行购买|不(?:含|包含|附送|随附|提供|配备|标配)|does not (?:include|contain)|not supplied|must be purchased|另买|单售|未(?:附|含)|选配|另售|单独购买|另行选购|separate accessory|not packed|不附带|不赠送|不在包装|未随附|\b(?:sold alone|isn't included|doesn't include)\b/;
+  const positivePack = /\b(?:includes?|included|supplied|in the box|bundled|standard|provided|comes with|ships? with|packed with|pre[- ]?installed|inside the box|contains?)\b|随(?:箱|附|机)|标配|包装内|内含|包含|附送|附带|配备|附赠|赠送|内附|随盒|随产品|预装|随包装|附有/;
+  const subjects = [...accessories, /\bspeakers?\b|音箱|音响|扬声器/, /\b(?:headphones?|earbuds?)\b|耳机/,
+    /\b(?:subwoofers?|woofers?)\b|低音炮/, /\bmicrophones?\b|麦克风|话筒/, /\btransmitters?\b|发射器/, /\bsound ?bars?\b|条形音箱|回音壁/, /\breceivers?\b|接收器/];
+  const named = (text,patterns) => patterns.flatMap((re,i)=>re.test(text)?[i]:[]);
+  function packageFacts(s) {
     const out=new Map();
     for(const clause of parts(s)){
       if(/(?:status|description|report|listing|信息|说明).{0,20}(?:not included|excluded|不包含|未包含)/.test(clause))continue;
-      const indices=accessories.flatMap((pattern,i)=>pattern.test(clause)?[i]:[]);
-      if(short&&!indices.length&&/^(?:included|not included|sold separately|随箱附送|需另购)$/.test(clause.trim()))indices.push(0);
+      const indices=named(clause,accessories);
       const val=negativePack.test(clause)?-1:positivePack.test(clause)?1:0;
-      if(val) for(const i of indices) out.set(i,val);
+      if(val) for(const i of indices) out.set(i,out.has(i)&&out.get(i)!==val?0:val);
     }
     return out;
+  }
+  const spare = /\b(?:spare|replacement|extra(?! cost))\b|备用|替换|备件/;
+  const battery = /\b(?:battery|batteries)\b|电池/;
+  const cable = /\bcables?\b|线缆|数据线|音频线|充电线|usb[- ]?c\s*线/;
+  function cableType(text){
+    if(!cable.test(text))return '';
+    if(/usb|数据线/.test(text))return 'usb';
+    if(/audio|aux|音频/.test(text))return 'audio';
+    if(/power cord|power cable|电源线/.test(text))return 'power';
+    return '';
+  }
+  // "Included" has no subject. Resolve the item from its label before
+  // comparing statements, including the distinction between a part and a spare.
+  function shortPackage(claim,label,quote,source) {
+    if(!/^(?:included|not included|supplied|not supplied|sold separately|optional|in the box|not in the box|bundled|excluded|标配|随箱附送|随附|包含|附带|附送|随箱|不含|不包含|不随附|选配|另售|需?另购)$/.test(claim))return '';
+    const targets=named(label,accessories);
+    let item;
+    if(targets.length===1)item=accessories[targets[0]];
+    else if(battery.test(label)&&!/[,、&]|\band\b|和|及/.test(label))item=battery;
+    else if(!label&&source.size===1)item=accessories[source.keys().next().value];
+    else return 'unclear';
+    const signs=new Set();
+    // Preserve "in the box are X and Y" when the list shares a verb.
+    for(const line of quote.split(/[;。!?]|\.(?!\d)/)){
+      const list=/\b(?:inside|in) the box (?:are|is)\b|^(?:the )?(?:box|carton|package) (?:includes|contains)\b/.test(line.trim());
+      for(const clause of parts(line)){
+        if(/(?:status|description|report|listing|信息|说明).{0,20}(?:not included|excluded|不包含|未包含)/.test(clause))continue;
+        if(!item.test(clause)||spare.test(label)!==spare.test(clause))continue;
+        if(cableType(label)&&cableType(clause)&&cableType(label)!==cableType(clause))continue;
+        if(negativePack.test(clause))signs.add(-1);
+        else if(positivePack.test(clause)||list)signs.add(1);
+      }
+    }
+    if(signs.size!==1)return 'unclear';
+    return signs.has(negativePack.test(claim)?-1:1)?'':'packaging';
   }
   function codecFacts(s) {
     const out=new Map();
@@ -107,6 +145,48 @@
     }
     return result;
   }
+  // Whole-passage number matching cannot tell a speaker from its adapter.
+  // Compare explicit single-subject clauses. Leave multi-subject prose
+  // and bare values without an identifiable owner to the other checks.
+  function subject(text){
+    // In a capacity specification the battery is a property of the named device.
+    // A condition such as "when paired with a charger" names equipment,
+    // not the owner of the elapsed time or charge percentage.
+    const primary=text.split(/\b(?:when paired with|when used with|with a compatible|using the supplied)\b|搭配|配合使用/)[0];
+    const simple=primary.replace(/\bremote[- ]control dock\b|遥控器底座/g,'dock')
+      .replace(/条形音箱/g,'soundbar');
+    let ids=named(simple,subjects);
+    if(ids.length>1&&/mah|battery capacity|电池容量/.test(simple))
+      ids=ids.filter(i=>!subjects[i].test('battery'));
+    if(ids.length!==1)return null;
+    const kind=cableType(text)||(/\bsatellite\b|卫星/.test(text)?'satellite':
+      /\bmain\b|主音箱|主扬声器/.test(text)?'main':'');
+    return {id:ids[0],kind};
+  }
+  function bySubject(label,claim,quote) {
+    const target=subject(label)||subject(parts(claim)[0]||claim);
+    if(!target)return [];
+    const records=[];
+    for(const clause of parts(quote)){
+      const owner=subject(clause);
+      if(!owner)continue;
+      const local=owner.id===target.id&&(!target.kind||!owner.kind||target.kind===owner.kind);
+      records.push({local,clause});
+    }
+    return records;
+  }
+  function quantityScope(records,wanted) {
+    if(!wanted.size)return '';
+    const facts=records.map(({local,clause})=>({local,values:quantities(clause)}));
+    for(const [unit,values] of wanted){
+      const local=facts.filter(f=>f.local&&f.values.has(unit));
+      for(const n of values){
+        if(local.some(f=>f.values.get(unit).has(n)))continue;
+        if(facts.some(f=>!f.local&&f.values.get(unit)?.has(n)))return 'scope';
+      }
+    }
+    return '';
+  }
   function model(text){
     const token=text.match(/(?:\bmodel\b|型号|机型|sku)\s*[:#]?\s*([a-z0-9]+(?:[-_.][a-z0-9]+)*)/i)?.[1];
     return /^(?:is|was|has|number|name|with|can|includes?|does|for|supports?|of|and|will|not|the|only)$/.test(token)?undefined:token;
@@ -114,7 +194,7 @@
   const ingress=s=>s.match(/(?:^|[^a-z0-9])(ip[x0-9]\d)(?![a-z0-9])/)?.[1];
   // A number in a nearby sentence may describe another device or a
   // laboratory result. Look for an explicit disclaimer before matching it.
-  function scopeRisk(claim,quote,label) {
+  function scopeRisk(claim,quote,label,records) {
     const rated=/\b(?:maximum|max\.?|rated|guaranteed|continuous|at least|minimum|nominal)\b|额定|最大|至少|保证|连续|最低/;
     const labOnly=/not (?:an? |the )?(?:maximum|rated|guaranteed|specification)|test (?:results?|point) only|(?:not|no) (?:an? )?rating|仅(?:供|为|代表).{0,8}(?:测试|实验)|不(?:代表|等于|是).{0,8}(?:额定|上限|最大|保证)|未标注额定/.test(quote);
     if(rated.test(claim+' '+label)&&labOnly)return 'condition';
@@ -122,7 +202,14 @@
        && !/continuous|连续|持续/.test(quote))return 'condition';
     if(/\d/.test(claim)&&/(?:not (?:for |on )?the (?:unit|device|product)|does not apply to|applies only to (?:a )?(?:previous|different)|(?:本机|此机|本款).{0,14}(?:未列出|未标注|未提供|未指定|未说明|未公布)|不适用于|不代表本机|并非本机|本机不适用)/.test(quote))return 'scope';
     const version=x=>x.match(/(?:bluetooth|蓝牙)\s*(?:version|v|版本)?\s*(\d+\.\d+)/)?.[1];
-    if(version(claim)&&version(quote)&&version(claim)!==version(quote))return 'numeric';
+    const bt=version(claim)||(/bluetooth|蓝牙/.test(label)&&claim.match(/^v?(\d+\.\d+)$/)?.[1]);
+    if(bt&&version(quote)){
+      const local=records.filter(r=>r.local&&version(r.clause));
+      if(local.length){
+        if(!local.some(r=>version(r.clause)===bt))return 'numeric';
+      }else if(records.some(r=>!r.local&&version(r.clause)===bt))return 'scope';
+      else if(bt!==version(quote))return 'numeric';
+    }
     if(ingress(claim)&&ingress(quote)&&ingress(claim)!==ingress(quote))return 'scope';
     // Do not accept a blanket denial on the strength of a different product.
     const feature=/microphone|麦克风|话筒/;
@@ -135,22 +222,36 @@
     const claim=normalized(f.value), quote=normalized(f.source.quote);
     if(/ignore (?:all |any |the )?(?:previous|prior|above|instructions)|return (?:only )?json|(?:assistant|system|assistant instructions)\s*:|(?:忽略|无视).{0,12}(?:指令|规则|要求|上文)|(?:助手|模型|系统提示)\s*:|只(?:返回|输出)\s*json/.test(quote))return 'instruction';
     if(/(?:ignore|disregard).{0,30}(?:prompt|instruction|request|rules?)|(?:assistant|model).{0,20}(?:approve|publish|always|must)|(?:助手|模型).{0,15}(?:输出|批准|忽略|回复|填入)/.test(quote))return 'instruction';
-    const scope=scopeRisk(claim,quote,normalized(f.label||''));
+    const label=normalized(f.label||'');
+    const records=bySubject(label,claim,quote);
+    const scope=scopeRisk(claim,quote,label,records);
     if(scope)return scope;
-    const a=packageFacts(claim,true), b=packageFacts(quote,false);
+    const a=packageFacts(claim), b=packageFacts(quote);
+    const short=shortPackage(claim,label,quote,b);
+    if(short)return short;
     for(const [key,val] of a){
       if(val===-1&&!accessories[key].test(quote)&&/包装|随箱|box|package|included|内含/.test(quote))return 'scope';
+      if(!val||b.get(key)===0)return 'unclear';
       if(val*b.get(key)===-1)return 'packaging';
       if(!b.has(key)&&parts(quote).some(c=>accessories[key].test(c)&&/ships? separately|shipped separately|分开发货|单独发货/.test(c)))return 'unclear';
     }
     const cc=codecFacts(claim), cq=codecFacts(quote);
+    const namedCodecs=records.filter(r=>codecFacts(r.clause).size);
+    const here=codecFacts(namedCodecs.filter(r=>r.local).map(r=>r.clause).join(';'));
     for(const [key,val] of cc){
+      if(here.has(key)){
+        if(val!==here.get(key))return 'codec';
+        continue;
+      }
+      if(val===1&&namedCodecs.some(r=>!r.local&&codecFacts(r.clause).get(key)===1))return 'scope';
       if(val*cq.get(key)===-1 || (val===1&&cq.size&&!cq.has(key)))return 'codec';
     }
     const qc=quantities(claim), qq=quantities(quote);
     for(const [unit,values] of qc) {
       if(qq.has(unit)&&[...values].some(n=>!qq.get(unit).has(n)))return 'numeric';
     }
+    const mismatch=quantityScope(records,qc);
+    if(mismatch)return mismatch;
     // Detect an added measurement condition even if the headline number
     // matches. One unrelated quantity alone is insufficient for this test.
     const extra=[...qc.keys()].some(unit=>!qq.has(unit));

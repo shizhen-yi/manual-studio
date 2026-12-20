@@ -10,6 +10,10 @@ Check page 2 of the packing list for a fictional speaker. Either choice produces
 
 [Download the offline checker](https://github.com/shizhen-yi/shizhen-yi/blob/main/docs/offline/manual-review.html) · [Hosted exercise source](https://github.com/shizhen-yi/shizhen-yi/tree/main/docs/manual-studio)
 
+## Which part gets the 24 W rating?
+
+[Try two editing decisions](https://shizhen-yi.github.io/shizhen-yi/manual-studio/subjects.html) before you open the answer key. A speaker and its adapter share a page. One line needs a correction. Keep the other. Bring the [four-row CSV](examples/subject-check.csv) into the [editor](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en) to see both mistakes and their corrected pairs. [Inspect the tests and a remaining miss](eval/subjects/README.md).
+
 ## Review 40 more claims
 
 Start with [the 24 W claim](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html#T11). Whose rating is it? Make a call, then open the original AI replies and two independent reviews. Try [the charging-time example](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html#U05) to see a miss in a later test. Download any row as CSV and import it in [the editor](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#en) to run the review yourself.

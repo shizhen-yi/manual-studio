@@ -10,6 +10,10 @@
 
 [中文复盘](https://shizhen-yi.github.io/shizhen-yi/manual-studio/retro.html) · [历史发布包](https://github.com/shizhen-yi/manual-studio/releases/latest) · [36 秒双语演示](docs/walkthrough.mp4) · [产品决策与验证](docs/decisions.md) · [起草技能](skills/manual-draft/SKILL.md) · [英文审查练习](https://shizhen-yi.github.io/shizhen-yi/manual-studio/)
 
+## 音箱和适配器，谁是 24 瓦？
+
+[先审两句话](https://shizhen-yi.github.io/shizhen-yi/manual-studio/subjects.html?lang=zh)。一条该退回，一条可以保留。下载[四行英文样表](examples/subject-check.csv)，导入[工作台](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#zh)，看看两处错误和改对后的结果。[查看两批测试和仍会漏掉的例子](eval/subjects/README.md)。
+
 ## 自己判断 40 条手册声明
 
 从 24 W 开始。这是设备额定功率，还是适配器标签上的数值？先下判断，再展开三份 AI 原答和两位评审的理由。[充电时长题](https://shizhen-yi.github.io/shizhen-yi/manual-studio/evidence.html?lang=zh#U05)还保留了规则修订后遇到的漏放。每道题都能下载单行 CSV，导入[当前工作台](https://shizhen-yi.github.io/shizhen-yi/manual-studio/studio.html#zh)复核。

@@ -1,0 +1,5 @@
+id,label,value,version,page,quote,draft,draft_version,draft_page
+C1,Cable,Included,FIC-7,2,Adapter included. Cable sold separately.,Included,FIC-7,2
+W1,Speaker output,24 W,FIC-7,4,Speaker output 10 W. Adapter output 24 W.,24 W,FIC-7,4
+C2,Cable,Sold separately,FIC-7,2,Adapter included. Cable sold separately.,Sold separately,FIC-7,2
+W2,Speaker output,10 W,FIC-7,4,Speaker output 10 W. Adapter output 24 W.,10 W,FIC-7,4
